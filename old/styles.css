@@ -1,0 +1,341 @@
+/* ==============================================
+   DESIGN PRIMITIVES - Layout Atoms
+   ============================================== */
+
+/* Layout Containers */
+.col-1 {
+  display: flex;
+  flex-direction: column;
+}
+
+.col-2 {
+  display: flex;
+  flex-direction: row;
+  gap: 1.6rem;
+}
+.col-2 > * {
+  flex: 1;
+}
+
+.col-3 {
+  display: flex;
+  flex-direction: row;
+  gap: 1.2rem;
+}
+.col-3 > * {
+  flex: 1;
+}
+
+.col-4 {
+  display: flex;
+  flex-direction: row;
+  gap: 1rem;
+}
+.col-4 > * {
+  flex: 1;
+}
+
+/* Flex Weight Modifiers */
+.wide {
+  flex: 2 !important;
+}
+.narrow {
+  flex: 0.5 !important;
+}
+.dominant {
+  flex: 3 !important;
+}
+
+/* Spacing Atoms */
+.gap-sm {
+  gap: 0.8rem;
+}
+.gap-md {
+  gap: 1.6rem;
+}
+.gap-lg {
+  gap: 2.4rem;
+}
+
+/* Content Grouping */
+.concept-group {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: 0.8rem;
+  padding: 1.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.example-cluster {
+  background-color: rgba(240, 248, 255, 0.6);
+  border-left: 0.3rem solid #4285f4;
+  padding: 1.2rem;
+  margin: 0.8rem 0;
+}
+
+.method-block {
+  background-color: rgba(248, 255, 240, 0.6);
+  border-left: 0.3rem solid #00cc66;
+  padding: 1.2rem;
+  margin: 0.8rem 0;
+}
+
+/* Page Flow Control */
+.page-break-after {
+  page-break-after: always;
+}
+
+.page-break-before {
+  page-break-before: always;
+}
+
+.avoid-break {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
+/* Responsive behavior */
+@media (max-width: 768px) {
+  .col-2,
+  .col-3,
+  .col-4 {
+    flex-direction: column;
+  }
+}
+
+/* 62.5% trick: 1rem = 10px for easy calculations */
+html {
+  font-size: 62.5%;
+}
+
+/* Visual improvements */
+body {
+  font-family: 'New York', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto,
+    sans-serif;
+  font-size: var(--font-size-base);
+  line-height: 1.6;
+  margin: 0 auto;
+  padding: 1.6rem;
+}
+
+/* Typography hierarchy based on Apple HIG */
+h1 {
+  font-size: var(--font-size-h1);
+  font-weight: 400;
+  line-height: 1.2;
+  margin-bottom: 0.8rem;
+}
+
+h2 {
+  font-size: var(--font-size-h2);
+  font-weight: 400;
+  line-height: 1.3;
+  margin-bottom: 1.6rem;
+  margin-top: 2.4rem;
+}
+
+h3 {
+  font-size: var(--font-size-h3);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 1.2rem;
+  margin-top: 2rem;
+}
+
+h4 {
+  font-size: var(--font-size-h4);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+h5 {
+  font-size: var(--font-size-h5);
+  font-weight: 600;
+  line-height: 1.4;
+  margin-bottom: 0.8rem;
+  margin-top: 1.2rem;
+}
+
+/* Main layout - single column */
+main {
+  display: block;
+}
+
+/* Print media - force layout preservation against browser defaults */
+@media print {
+  /* Force flexbox layouts to persist - many browsers disable flex in print */
+  .col-1,
+  .col-2,
+  .col-3,
+  .col-4 {
+    display: flex !important;
+  }
+
+  /* Explicitly maintain flex directions against browser overrides */
+  .col-1 {
+    flex-direction: column !important;
+  }
+
+  .col-2,
+  .col-3,
+  .col-4 {
+    flex-direction: row !important;
+    gap: 1.6rem !important; /* Force gaps to remain */
+  }
+
+  /* Maintain flex child behavior */
+  .col-2 > *,
+  .col-3 > *,
+  .col-4 > * {
+    flex: 1 !important;
+  }
+
+  /* Force flex modifiers to work in print */
+  .wide {
+    flex: 2 !important;
+  }
+  .narrow {
+    flex: 0.5 !important;
+  }
+  .dominant {
+    flex: 3 !important;
+  }
+
+  /* Override browser print float/width defaults that might interfere */
+  .col-2 > *,
+  .col-3 > *,
+  .col-4 > * {
+    float: none !important;
+    width: auto !important;
+    display: block !important;
+  }
+
+  /* Prevent breaking inside important elements */
+  .avoid-break,
+  .concept-group,
+  .example-cluster,
+  .method-block {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  /* Slightly tighter spacing for print economy */
+  body {
+    margin: 0;
+    padding: 1.2rem;
+  }
+
+  /* Ensure backgrounds remain minimal but visible */
+  section {
+    border-left: 0.3rem solid !important; /* Ensure border prints but thinner */
+    background: none !important; /* Remove any background that might interfere */
+  }
+}
+
+/* Navigation and footer centering */
+header,
+footer {
+  display: block;
+  width: fit-content;
+  margin: 0 auto;
+}
+
+/* List and paragraph spacing */
+p {
+  margin-bottom: 1.2rem;
+  margin-top: 0.8rem;
+}
+
+ul,
+ol {
+  margin-bottom: 1.6rem;
+  padding-left: 2.4rem;
+}
+
+li {
+  margin-bottom: 0.4rem;
+  line-height: 1.5;
+}
+
+dl {
+  margin-bottom: 1.6rem;
+}
+
+dt {
+  font-weight: 600;
+  margin-top: 1.2rem;
+  margin-bottom: 0.4rem;
+}
+
+dd {
+  margin-left: 1.6rem;
+  margin-bottom: 0.8rem;
+}
+
+section {
+  margin-bottom: 4.8rem;
+  padding: 2.4rem;
+  border-left: 0.4rem solid #007acc;
+}
+
+/* Consistent spacing between major sections */
+main section:not(:last-child) {
+  margin-bottom: 4.8rem;
+}
+
+main section:last-child {
+  margin-bottom: 3.2rem;
+}
+
+footer {
+  margin-top: 3.2rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.6rem 0;
+  font-size: var(--font-size-table);
+}
+
+th,
+td {
+  padding: 1.2rem;
+  text-align: left;
+  border: 0.1rem solid #ddd;
+}
+
+th {
+  background-color: #f5f5f5;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+code {
+  background-color: #f0f0f0;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.6rem;
+  font-family: 'SF Mono', Monaco, 'Cascadia Code', monospace;
+  font-size: var(--font-size-code);
+}
+
+.parallel-concepts {
+  background-color: #f8f9ff;
+  border-left-color: #4285f4;
+}
+
+.foundation-block {
+  background-color: #fff8f0;
+  border-left-color: #ff8c00;
+}
+
+.operations-block {
+  background-color: #f0fff8;
+  border-left-color: #00cc66;
+}
+
+.advanced-block {
+  background-color: #fff0f8;
+  border-left-color: #cc0066;
+}
