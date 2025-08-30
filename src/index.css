@@ -1,0 +1,31 @@
+/* =============================================================================
+   MATH-4 COMPENDIUM - SEMANTIC CSS ARCHITECTURE
+   Build-time & Runtime Styling Organization
+   ============================================================================= */
+
+/* External Dependencies */
+@import 'normalize.css';
+
+/* Foundation Layer - Design Tokens & Variables */
+@import './styles/variables.css';
+
+/* Global/Page-Level Styles - Runtime Foundation */
+@import './styles/global.css';
+
+/* Typography System - Text Rendering Foundation */
+@import './styles/typography.css';
+
+/* Atomic Systems - Reusable Design Primitives */
+@import './styles/borders.css';
+
+/* React Component Styling - Semantic Component Alignment */
+@import './styles/layout-components.css';
+@import './styles/pedagogical-components.css';
+
+/* Execution Context Optimization - Runtime Behavior */
+@import './styles/responsive.css';
+@import './styles/print.css';
+
+/* Legacy Components - Deprecated, remove when migration complete */
+@import './styles/layout.css';
+@import './styles/components.css';

@@ -1,0 +1,37 @@
+/* =============================================================================
+   TYPOGRAPHY FOUNDATIONS - Text System Atoms
+   ============================================================================= */
+
+/* NOTE: Global typography moved to global.css */
+/* This file is reserved for typography atoms and text utilities */
+
+/* Typography Utility Classes - Atomic text modifiers */
+.text-center {
+  text-align: center;
+}
+
+.text-bold {
+  font-weight: 600;
+}
+
+.text-italic {
+  font-style: italic;
+}
+
+.text-mono {
+  font-family: var(--font-family-mono);
+}
+
+/* Mathematical Typography - Specialized text rendering */
+.math-formula {
+  font-family: var(--font-family-mono);
+  font-size: 1.1em;
+  letter-spacing: 0.05em;
+}
+
+.equation-block {
+  text-align: center;
+  margin: var(--spacing-md) 0;
+  font-family: var(--font-family-mono);
+  font-size: 1.2em;
+}

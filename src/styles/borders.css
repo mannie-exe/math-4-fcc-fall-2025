@@ -1,0 +1,31 @@
+/* =============================================================================
+   ATOMIC BORDER SYSTEM - Composable Visual Separators
+   ============================================================================= */
+
+/* Variables imported from variables.css - all border sizing and colors defined there */
+
+/* Semantic Border Combinations - info-box patterns moved to components.css */
+
+/* Table Border Utilities */
+.table-bordered {
+  border: var(--border-table) solid var(--color-border);
+  border-collapse: collapse;
+}
+
+.table-bordered th,
+.table-bordered td {
+  border: var(--border-table) solid var(--color-border);
+}
+
+/* Legacy Support - Consolidated border patterns */
+.pedagogical-border {
+  border-left: var(--border-standard) dashed var(--color-border-module);
+}
+
+.content-border {
+  border-left: var(--border-standard) solid var(--color-border-module);
+}
+
+.phase-border {
+  border-left: var(--border-thick) solid var(--color-border-module);
+}

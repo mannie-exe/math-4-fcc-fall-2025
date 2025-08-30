@@ -1,0 +1,83 @@
+/* =============================================================================
+   LAYOUT COMPONENTS - React Component Layout System
+   ============================================================================= */
+
+/* Flexbox Composition System - Atomic layout utilities */
+.col-1 {
+  display: flex;
+  flex-direction: column;
+}
+
+.col-2 {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-md);
+}
+.col-2 > * {
+  flex: 1;
+}
+
+.col-3 {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-base);
+}
+.col-3 > * {
+  flex: 1;
+}
+
+.col-4 {
+  display: flex;
+  flex-direction: row;
+  gap: var(--spacing-base);
+}
+.col-4 > * {
+  flex: 1;
+}
+
+/* Flex Weight Modifiers - Layout composition control */
+.wide {
+  flex: 2 !important;
+}
+.narrow {
+  flex: 0.5 !important;
+}
+.dominant {
+  flex: 3 !important;
+}
+
+/* Grid Layout Systems - Component-based grid */
+.auto-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: var(--spacing-md);
+}
+
+/* Content Grouping Components - Semantic content organization */
+.concept-group {
+  background-color: rgba(255, 255, 255, 0.5);
+  border-radius: var(--spacing-sm);
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-base);
+}
+
+.example-cluster {
+  background-color: rgba(240, 248, 255, 0.6);
+  border-left: var(--border-standard) dashed var(--color-border-primary);
+  padding: var(--spacing-base);
+  margin: var(--spacing-sm) 0;
+}
+
+.method-block {
+  background-color: rgba(248, 255, 240, 0.6);
+  border-left: var(--border-standard) dashed var(--color-border-success);
+  padding: var(--spacing-base);
+  margin: var(--spacing-sm) 0;
+}
+
+/* Phase Navigation Components */
+.phase-nav-item {
+  margin-bottom: var(--spacing-md);
+  padding: var(--spacing-base);
+  border-left: var(--border-standard) solid var(--color-border-module);
+}
