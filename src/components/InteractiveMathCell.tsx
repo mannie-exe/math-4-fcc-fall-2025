@@ -1,5 +1,6 @@
 // src/components/InteractiveMathCell.tsx
 import 'katex/dist/katex.min.css';
+import './InteractiveMathCell.css';
 import { useState } from 'react';
 import { BlockMath } from 'react-katex';
 import { useComputeBroker } from '../hooks/useComputeBroker';

@@ -1,0 +1,78 @@
+/* src/components/InteractiveMathCell.css */
+
+.interactive-cell {
+  border: 1px solid var(--border-color, #444);
+  border-radius: 4px;
+  padding: 1rem;
+  margin: 1.5rem 0;
+  background-color: var(--module-bg-light, #2a2a2a);
+}
+
+.interactive-cell h4 {
+  margin-top: 0;
+  color: var(--module-color, #888);
+}
+
+.interactive-cell .code-input {
+  width: 100%;
+  background-color: #1e1e1e;
+  color: #d4d4d4;
+  border: 1px solid var(--border-color, #444);
+  border-radius: 4px;
+  padding: 0.5rem;
+  font-family: monospace;
+  font-size: 0.9rem;
+  resize: vertical;
+  margin-bottom: 0.5rem;
+}
+
+.interactive-cell button {
+  background-color: var(--module-color, #007acc);
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.interactive-cell button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+.interactive-cell button:hover:not(:disabled) {
+  background-color: color-mix(in oklab, var(--module-color, #007acc) 90%, white);
+}
+
+.output-area {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-color, #444);
+}
+
+.output-area .code-output,
+.output-area .code-error {
+  background-color: #1e1e1e;
+  padding: 0.5rem;
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+
+.output-area .code-error {
+  color: #ff8a8a;
+}
+
+.status-initializing, .status-downloading, .status-loading, .status-busy {
+  color: #f0ad4e; /* Orange for transient states */
+}
+
+.status-ready {
+  color: #5cb85c; /* Green for ready */
+}
+
+.status-error {
+  color: #d9534f; /* Red for error */
+}

@@ -1,54 +1,70 @@
 // src/hooks/useComputeBroker.ts
 
 import { useState, useEffect, useRef } from 'react';
-import type { BrokerToUiMessage, ComputeRequest, RequestId, ResultAtom, UiToBrokerMessage, WorkerStatus } from '../types/compute';
+import type { ComputeRequest, ComputeResponse, RequestId, ResultAtom, UiToBrokerMessage, WorkerStatus } from '../types/compute';
 
-// The `?worker` import is a Vite-specific feature.
 import BrokerWorker from '../workers/broker.worker.ts?worker';
+import ComputeWorker from '../workers/compute.shared.worker.ts?sharedworker';
 
 type PromiseResolver = (value: ResultAtom[]) => void;
 type PromiseRejecter = (reason?: any) => void;
 
 export function useComputeBroker() {
-    const workerRef = useRef<Worker | null>(null);
+    const brokerRef = useRef<Worker | null>(null);
+    const computePortRef = useRef<MessagePort | null>(null);
     const [status, setStatus] = useState<WorkerStatus>({ state: 'INITIALIZING', message: 'Starting compute service...' });
     const pendingRequestsRef = useRef<Map<RequestId, { resolve: PromiseResolver; reject: PromiseRejecter }>>(new Map());
 
     useEffect(() => {
-        // Initialize the Broker Worker
         const broker = new BrokerWorker();
-        workerRef.current = broker;
+        brokerRef.current = broker;
 
-        // Handle messages from the Broker
-        broker.onmessage = (event: MessageEvent<BrokerToUiMessage>) => {
-            const message = event.data;
-            if (message.type === 'STATUS') {
-                setStatus(message.status);
-            } else if (message.type === 'RESPONSE') {
-                const { id, status: responseStatus, results } = message.response;
-                const pending = pendingRequestsRef.current.get(id);
-                if (pending) {
-                    if (responseStatus === 'SUCCESS') {
-                        pending.resolve(results);
-                    } else {
-                        // The 'results' array contains the error traceback
-                        pending.reject(results);
-                    }
-                    pendingRequestsRef.current.delete(id);
-                }
+        const computeWorker = new ComputeWorker();
+        const computePort = computeWorker.port;
+        computePortRef.current = computePort;
+
+        // Handle messages from the Broker (queue manager)
+        broker.onmessage = (event: MessageEvent<{ type: 'PROCESS_REQUEST', request: ComputeRequest }>) => {
+            const { request } = event.data;
+            if (computePortRef.current) {
+                computePortRef.current.postMessage(request);
             }
         };
 
-        // Cleanup on unmount
+        // Handle messages from the Compute Worker (executor)
+        computePort.onmessage = (event: MessageEvent<any>) => {
+            const message = event.data;
+
+            if (message.type === 'STATUS') {
+                setStatus(message.status);
+            } else {
+                const response = message as ComputeResponse;
+                const pending = pendingRequestsRef.current.get(response.id);
+                if (pending) {
+                    if (response.status === 'SUCCESS') {
+                        pending.resolve(response.results);
+                    } else {
+                        pending.reject(response.results);
+                    }
+                    pendingRequestsRef.current.delete(response.id);
+                }
+                // Tell the broker this task is done so it can send the next one
+                brokerRef.current?.postMessage({ type: 'MARK_COMPLETE' });
+            }
+        };
+
+        computePort.start();
+
         return () => {
             broker.terminate();
-            workerRef.current = null;
+            // Note: We don't terminate the SharedWorker, as it's shared across tabs.
+            // The browser will garbage collect it when all tabs are closed.
         };
     }, []);
 
     const execute = (code: string): Promise<ResultAtom[]> => {
         return new Promise((resolve, reject) => {
-            if (!workerRef.current) {
+            if (!brokerRef.current) {
                 return reject(new Error("Broker worker is not initialized."));
             }
 
@@ -66,7 +82,7 @@ export function useComputeBroker() {
                 request
             };
 
-            workerRef.current.postMessage(message);
+            brokerRef.current.postMessage(message);
         });
     };
 

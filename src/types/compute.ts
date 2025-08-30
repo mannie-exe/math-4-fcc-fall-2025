@@ -50,7 +50,9 @@ export interface WorkerStatus {
 export type UiToBrokerMessage = {
   type: 'EXECUTE';
   request: ComputeRequest;
-}
+} | {
+  type: 'MARK_COMPLETE';
+};
 
 /**
  * Defines the structure of messages sent from the Broker Worker to the UI thread.
