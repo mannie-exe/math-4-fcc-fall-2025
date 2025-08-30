@@ -1,10 +1,5 @@
-/* =============================================================================
-   MATH-4 COMPENDIUM - SEMANTIC CSS ARCHITECTURE
-   Single Entry Point for Global Styles Only
-   ============================================================================= */
-
-/* 1. External Dependencies & Resets */
-@import 'normalize.css';
+/* 1. Vendor Layer - External libraries */
+@import "normalize.css";
 
 /* 2. Foundation Layer - Design Tokens */
 @import './styles/variables.css';
@@ -23,10 +18,17 @@
 @import './styles/responsive.css';
 @import './styles/print.css';
 
-/*
-   ✅ OPTIMAL ARCHITECTURE ACHIEVED:
-   - Global styles: Imported here for page-level behavior
-   - Component styles: Co-located with React components via CSS Modules  
-   - No style duplication or global namespace pollution
-   - Perfect semantic alignment between React components and CSS
-*/
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+
+  color-scheme: light dark;
+  color: rgba(255, 255, 255, 0.87);
+  background-color: #242424;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
