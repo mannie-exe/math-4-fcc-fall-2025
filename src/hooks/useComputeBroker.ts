@@ -4,7 +4,8 @@ import { useState, useEffect, useRef } from 'react';
 import type { ComputeRequest, ComputeResponse, RequestId, ResultAtom, UiToBrokerMessage, WorkerStatus } from '../types/compute';
 
 import BrokerWorker from '../workers/broker.worker.ts?worker';
-import ComputeWorker from '../workers/compute.shared.worker.ts?sharedworker';
+// We will instantiate the SharedWorker directly using the URL constructor
+// import ComputeWorker from '../workers/compute.shared.worker.ts?sharedworker';
 
 type PromiseResolver = (value: ResultAtom[]) => void;
 type PromiseRejecter = (reason?: any) => void;
@@ -19,7 +20,8 @@ export function useComputeBroker() {
         const broker = new BrokerWorker();
         brokerRef.current = broker;
 
-        const computeWorker = new ComputeWorker();
+        // Use the recommended URL constructor for robust worker creation
+        const computeWorker = new SharedWorker(new URL('../workers/compute.shared.worker.ts', import.meta.url), { type: 'module' });
         const computePort = computeWorker.port;
         computePortRef.current = computePort;
 
