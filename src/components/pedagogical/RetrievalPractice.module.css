@@ -1,0 +1,23 @@
+.retrievalPractice {
+  padding: var(--spacing-base);
+  margin-top: var(--spacing-md);
+  background-color: var(--module-bg-heavy);
+  border-left: var(--border-standard) dashed var(--module-color);
+}
+
+.answerKey {
+  margin-top: var(--spacing-base);
+  border: 1px solid var(--color-border);
+  border-radius: 0.4rem;
+  padding: var(--spacing-sm);
+}
+
+.answerKey summary {
+  cursor: pointer;
+  font-weight: 600;
+  padding: var(--spacing-xs);
+}
+
+.answerKey[open] {
+  background-color: var(--module-bg-light);
+}

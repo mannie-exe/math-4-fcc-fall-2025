@@ -1,0 +1,6 @@
+.studyTips {
+  padding: var(--spacing-base);
+  margin-top: var(--spacing-md);
+  background-color: var(--module-bg-medium);
+  border-left: var(--border-standard) dashed var(--module-color);
+}

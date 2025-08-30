@@ -1,0 +1,6 @@
+.learningObjectives {
+  padding: var(--spacing-md);
+  margin-bottom: var(--spacing-lg);
+  background-color: var(--module-bg-light);
+  border-left: var(--border-standard) dashed var(--module-color);
+}
