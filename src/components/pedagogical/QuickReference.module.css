@@ -1,6 +1,6 @@
 .quickReference {
-  padding: var(--spacing-base);
-  border: var(--border-table) dotted var(--module-color);
-  margin-top: var(--spacing-sm);
-  background-color: var(--module-bg-light);
+    padding: var(--spacing-base);
+    border: var(--border-table) dotted var(--module-color);
+    margin-top: var(--spacing-sm);
+    background-color: var(--module-bg-light);
 }

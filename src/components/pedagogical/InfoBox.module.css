@@ -1,20 +1,20 @@
 .infoBox {
-  padding: var(--spacing-base);
-  margin-top: var(--spacing-md);
-  border-radius: 0.4rem;
+    padding: var(--spacing-base);
+    margin-top: var(--spacing-md);
+    border-radius: 0.4rem;
 }
 
 .infoBoxBlue {
-  background-color: #f0f8ff;
-  border-left: var(--border-thin) dashed var(--color-border-primary);
+    background-color: #f0f8ff;
+    border-left: var(--border-thin) dashed var(--color-border-primary);
 }
 
 .infoBoxYellow {
-  background-color: #fff3cd;
-  border-left: var(--border-thin) dashed var(--color-border-warning);
+    background-color: #fff3cd;
+    border-left: var(--border-thin) dashed var(--color-border-warning);
 }
 
 .infoBoxGreen {
-  background-color: #e8f5e8;
-  border-left: var(--border-thin) dashed var(--color-border-success);
+    background-color: #e8f5e8;
+    border-left: var(--border-thin) dashed var(--color-border-success);
 }

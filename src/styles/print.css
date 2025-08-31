@@ -3,113 +3,113 @@
    ============================================================================= */
 
 @media print {
-  /* Layout Preservation - Force flexbox against browser print defaults */
-  .col-1,
-  .col-2,
-  .col-3,
-  .col-4 {
-    display: flex !important;
-  }
+    /* Layout Preservation - Force flexbox against browser print defaults */
+    .col-1,
+    .col-2,
+    .col-3,
+    .col-4 {
+        display: flex !important;
+    }
 
-  .col-1 {
-    flex-direction: column !important;
-  }
+    .col-1 {
+        flex-direction: column !important;
+    }
 
-  .col-2,
-  .col-3,
-  .col-4 {
-    flex-direction: row !important;
-    gap: var(--spacing-md) !important;
-  }
+    .col-2,
+    .col-3,
+    .col-4 {
+        flex-direction: row !important;
+        gap: var(--spacing-md) !important;
+    }
 
-  .col-2 > *,
-  .col-3 > *,
-  .col-4 > * {
-    flex: 1 !important;
-    float: none !important;
-    width: auto !important;
-    display: block !important;
-  }
+    .col-2 > *,
+    .col-3 > *,
+    .col-4 > * {
+        flex: 1 !important;
+        float: none !important;
+        width: auto !important;
+        display: block !important;
+    }
 
-  /* Flex modifiers preservation */
-  .wide {
-    flex: 2 !important;
-  }
-  .narrow {
-    flex: 0.5 !important;
-  }
-  .dominant {
-    flex: 3 !important;
-  }
+    /* Flex modifiers preservation */
+    .wide {
+        flex: 2 !important;
+    }
+    .narrow {
+        flex: 0.5 !important;
+    }
+    .dominant {
+        flex: 3 !important;
+    }
 
-  /* Page Break Control */
-  .avoid-break,
-  .concept-group,
-  .example-cluster,
-  .method-block {
-    break-inside: avoid;
-    page-break-inside: avoid;
-  }
+    /* Page Break Control */
+    .avoid-break,
+    .concept-group,
+    .example-cluster,
+    .method-block {
+        break-inside: avoid;
+        page-break-inside: avoid;
+    }
 
-  .page-break-after {
-    page-break-after: always;
-  }
+    .page-break-after {
+        page-break-after: always;
+    }
 
-  .page-break-before {
-    page-break-before: always;
-  }
+    .page-break-before {
+        page-break-before: always;
+    }
 
-  /* Module page breaks - ensure inline styles work properly in print */
-  section[style*='pageBreakAfter: always'] {
-    page-break-after: always !important;
-    break-after: page !important;
-  }
+    /* Module page breaks - ensure inline styles work properly in print */
+    section[style*="pageBreakAfter: always"] {
+        page-break-after: always !important;
+        break-after: page !important;
+    }
 
-  section[style*='pageBreakAfter: auto'] {
-    page-break-after: auto !important;
-    break-after: auto !important;
-  }
+    section[style*="pageBreakAfter: auto"] {
+        page-break-after: auto !important;
+        break-after: auto !important;
+    }
 
-  /* Header page break */
-  header {
-    page-break-after: always !important;
-    break-after: page !important;
-  }
+    /* Header page break */
+    header {
+        page-break-after: always !important;
+        break-after: page !important;
+    }
 
-  /* Print Economy - Optimized spacing and sizing */
-  body {
-    margin: 0;
-    padding: var(--spacing-base);
-    font-size: 1.2rem; /* Slightly smaller for print density */
-  }
+    /* Print Economy - Optimized spacing and sizing */
+    body {
+        margin: 0;
+        padding: var(--spacing-base);
+        font-size: 1.2rem; /* Slightly smaller for print density */
+    }
 
-  /* Typography adjustments for print legibility */
-  h1 {
-    font-size: 3rem;
-  }
-  h2 {
-    font-size: 2.6rem;
-  }
-  h3 {
-    font-size: 2rem;
-  }
-  h4 {
-    font-size: 1.7rem;
-  }
+    /* Typography adjustments for print legibility */
+    h1 {
+        font-size: 3rem;
+    }
+    h2 {
+        font-size: 2.6rem;
+    }
+    h3 {
+        font-size: 2rem;
+    }
+    h4 {
+        font-size: 1.7rem;
+    }
 
-  /* Hide interactive elements not relevant for print */
-  /* nav {
+    /* Hide interactive elements not relevant for print */
+    /* nav {
     display: none;
   } */
 
-  /* Optimize links for print */
-  a[href^='http']:after {
-    content: ' (' attr(href) ')';
-    font-size: 0.8em;
-    color: #666;
-  }
+    /* Optimize links for print */
+    a[href^="http"]:after {
+        content: " (" attr(href) ")";
+        font-size: 0.8em;
+        color: #666;
+    }
 
-  a[href^='#']:after {
-    content: '';
-  }
+    a[href^="#"]:after {
+        content: "";
+    }
 }

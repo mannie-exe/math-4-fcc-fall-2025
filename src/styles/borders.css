@@ -8,24 +8,24 @@
 
 /* Table Border Utilities */
 .table-bordered {
-  border: var(--border-table) solid var(--color-border);
-  border-collapse: collapse;
+    border: var(--border-table) solid var(--color-border);
+    border-collapse: collapse;
 }
 
 .table-bordered th,
 .table-bordered td {
-  border: var(--border-table) solid var(--color-border);
+    border: var(--border-table) solid var(--color-border);
 }
 
 /* Legacy Support - Consolidated border patterns */
 .pedagogical-border {
-  border-left: var(--border-standard) dashed var(--color-border-module);
+    border-left: var(--border-standard) dashed var(--color-border-module);
 }
 
 .content-border {
-  border-left: var(--border-standard) solid var(--color-border-module);
+    border-left: var(--border-standard) solid var(--color-border-module);
 }
 
 .phase-border {
-  border-left: var(--border-thick) solid var(--color-border-module);
+    border-left: var(--border-thick) solid var(--color-border-module);
 }

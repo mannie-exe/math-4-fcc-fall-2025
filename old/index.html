@@ -1,1025 +1,1231 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <link
-      rel="stylesheet"
-      href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
-      integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
-      crossorigin="anonymous"
-      referrerpolicy="no-referrer"
-    />
-    <link rel="stylesheet" href="styles.css" />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/normalize/8.0.1/normalize.min.css"
+            integrity="sha512-NhSC1YmyruXifcj/KFRWoC561YpHpc5Jtzgvbuzx5VozKpWvQ+4nXhPdFgmx8xqexRcpAglTj9sIBWINXa8x5w=="
+            crossorigin="anonymous"
+            referrerpolicy="no-referrer" />
+        <link rel="stylesheet" href="styles.css" />
 
-    <title>Bottom-Up Algebra: From Arithmetic to Complex Numbers</title>
-  </head>
-  <body>
-    <header>
-      <h1>Bottom-Up Mathematical Understanding</h1>
-      <h2>From Arithmetic Foundations to Complex Numbers</h2>
+        <title>Bottom-Up Algebra: From Arithmetic to Complex Numbers</title>
+    </head>
+    <body>
+        <header>
+            <h1>Bottom-Up Mathematical Understanding</h1>
+            <h2>From Arithmetic Foundations to Complex Numbers</h2>
 
-      <nav>
-        <h3>Table of Contents</h3>
-        <ol>
-          <li>
-            <a href="#arithmetic-foundation">Arithmetic Foundation Review</a>
-          </li>
-          <li><a href="#properties-operations">Properties of Operations</a></li>
-          <li><a href="#fraction-operations">Fraction Operations</a></li>
-          <li><a href="#exponents-radicals">Exponents and Radicals</a></li>
-          <li><a href="#algebraic-expressions">Algebraic Expressions</a></li>
-          <li><a href="#polynomials-factoring">Polynomials and Factoring</a></li>
-          <li>
-            <a href="#equations-inequalities">Equations and Inequalities</a>
-          </li>
-          <li><a href="#complex-numbers">Complex Numbers</a></li>
-          <li><a href="#pattern-recognition">Pattern Recognition Guide</a></li>
-        </ol>
-      </nav>
-    </header>
+            <nav>
+                <h3>Table of Contents</h3>
+                <ol>
+                    <li>
+                        <a href="#arithmetic-foundation"
+                            >Arithmetic Foundation Review</a
+                        >
+                    </li>
+                    <li>
+                        <a href="#properties-operations">Properties of Operations</a>
+                    </li>
+                    <li><a href="#fraction-operations">Fraction Operations</a></li>
+                    <li><a href="#exponents-radicals">Exponents and Radicals</a></li>
+                    <li><a href="#algebraic-expressions">Algebraic Expressions</a></li>
+                    <li>
+                        <a href="#polynomials-factoring">Polynomials and Factoring</a>
+                    </li>
+                    <li>
+                        <a href="#equations-inequalities">Equations and Inequalities</a>
+                    </li>
+                    <li><a href="#complex-numbers">Complex Numbers</a></li>
+                    <li>
+                        <a href="#pattern-recognition">Pattern Recognition Guide</a>
+                    </li>
+                </ol>
+            </nav>
+        </header>
 
-    <main>
-      <section id="arithmetic-foundation" class="foundation-block">
-        <h2>1. Arithmetic Foundation Review</h2>
+        <main>
+            <section id="arithmetic-foundation" class="foundation-block">
+                <h2>1. Arithmetic Foundation Review</h2>
 
-        <div class="col-2">
-          <div>
-            <h3>Order of Operations (PEMDAS)</h3>
-            <p><strong>Memory device:</strong> Please Excuse My Dear Aunt Sally</p>
-            <ol>
-              <li><strong>P</strong>arentheses - Work inside parentheses first</li>
-              <li><strong>E</strong>xponents - Handle powers and roots</li>
-              <li>
-                <strong>M</strong>ultiplication and <strong>D</strong>ivision - Left
-                to right
-              </li>
-              <li>
-                <strong>A</strong>ddition and <strong>S</strong>ubtraction - Left to
-                right
-              </li>
-            </ol>
+                <div class="col-2">
+                    <div>
+                        <h3>Order of Operations (PEMDAS)</h3>
+                        <p>
+                            <strong>Memory device:</strong> Please Excuse My Dear Aunt
+                            Sally
+                        </p>
+                        <ol>
+                            <li>
+                                <strong>P</strong>arentheses - Work inside parentheses
+                                first
+                            </li>
+                            <li>
+                                <strong>E</strong>xponents - Handle powers and roots
+                            </li>
+                            <li>
+                                <strong>M</strong>ultiplication and
+                                <strong>D</strong>ivision - Left to right
+                            </li>
+                            <li>
+                                <strong>A</strong>ddition and
+                                <strong>S</strong>ubtraction - Left to right
+                            </li>
+                        </ol>
 
-            <h4>Why This Order Matters:</h4>
-            <p>
-              Without a consistent order, <code>2 + 3 × 4</code> could equal either
-              14 or 20 depending on how you read it. PEMDAS ensures everyone gets
-              the same answer.
-            </p>
-          </div>
+                        <h4>Why This Order Matters:</h4>
+                        <p>
+                            Without a consistent order, <code>2 + 3 × 4</code> could
+                            equal either 14 or 20 depending on how you read it. PEMDAS
+                            ensures everyone gets the same answer.
+                        </p>
+                    </div>
 
-          <div>
-            <h4>Common Mistakes:</h4>
+                    <div>
+                        <h4>Common Mistakes:</h4>
+                        <ul>
+                            <li>
+                                <strong>Wrong:</strong>
+                                <code>2 + 3 × 4 = (2 + 3) × 4 = 5 × 4 = 20</code>
+                            </li>
+                            <li>
+                                <strong>Right:</strong>
+                                <code>2 + 3 × 4 = 2 + (3 × 4) = 2 + 12 = 14</code>
+                            </li>
+                        </ul>
+
+                        <h4>Step-by-Step Examples:</h4>
+                        <ul>
+                            <li>
+                                <code>2 + 3 × 4 = 2 + 12 = 14</code> (multiply first,
+                                then add)
+                            </li>
+                            <li>
+                                <code>2(3 + 4) = 2(7) = 14</code> (parentheses first,
+                                then multiply)
+                            </li>
+                            <li>
+                                <code>2³ + 4 × 3 = 8 + 12 = 20</code> (exponent first,
+                                then multiply, then add)
+                            </li>
+                            <li>
+                                <code>10 ÷ 2 × 5 = 5 × 5 = 25</code> (left to right for
+                                same priority operations)
+                            </li>
+                        </ul>
+
+                        <h4>Fraction Bar Acts Like Parentheses:</h4>
+                        <p><code>2 + 3 / 4 + 5 = (2 + 3) / (4 + 5) = 5/9</code></p>
+                        <p>
+                            Everything above and below the fraction bar is grouped
+                            together.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Negative Numbers</h3>
+                        <h4>Key Rules:</h4>
+                        <ul>
+                            <li>
+                                <strong>Adding negatives:</strong>
+                                <code>5 + (-3) = 5 - 3 = 2</code>
+                            </li>
+                            <li>
+                                <strong>Subtracting negatives:</strong>
+                                <code>5 - (-3) = 5 + 3 = 8</code>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Sign Multiplication:</h4>
+                        <ul>
+                            <li>Same signs = positive: <code>(-2)(-3) = 6</code></li>
+                            <li>
+                                Different signs = negative: <code>(-2)(3) = -6</code>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="properties-operations" class="operations-block">
+                <h2>2. Properties of Operations</h2>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Commutative Property</h3>
+                        <p><strong>Meaning:</strong> Order doesn't matter</p>
+                        <ul>
+                            <li>
+                                <strong>Addition:</strong> <code>a + b = b + a</code>
+                            </li>
+                            <li>
+                                <strong>Multiplication:</strong>
+                                <code>a × b = b × a</code>
+                            </li>
+                            <li>
+                                <strong>Note:</strong> Division and subtraction are NOT
+                                commutative!
+                            </li>
+                        </ul>
+
+                        <h4>Why This Matters:</h4>
+                        <p>
+                            This property lets you rearrange addition and multiplication
+                            problems to make them easier to solve mentally.
+                        </p>
+
+                        <h3>Associative Property</h3>
+                        <p><strong>Meaning:</strong> Grouping doesn't matter</p>
+                        <ul>
+                            <li>
+                                <strong>Addition:</strong>
+                                <code>(a + b) + c = a + (b + c)</code>
+                            </li>
+                            <li>
+                                <strong>Multiplication:</strong>
+                                <code>(a × b) × c = a × (b × c)</code>
+                            </li>
+                        </ul>
+
+                        <h4>Mental Math Trick:</h4>
+                        <p>
+                            For <code>25 × 4 × 7</code>, group as
+                            <code>(25 × 4) × 7 = 100 × 7 = 700</code>
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4>Real Examples:</h4>
+                        <ul>
+                            <li><code>3 + 5 = 5 + 3 = 8</code> ✓</li>
+                            <li><code>4 × 7 = 7 × 4 = 28</code> ✓</li>
+                            <li><code>8 - 3 ≠ 3 - 8</code> (5 ≠ -5) ✗</li>
+                            <li><code>12 ÷ 4 ≠ 4 ÷ 12</code> (3 ≠ 1/3) ✗</li>
+                        </ul>
+
+                        <h4>Practical Examples:</h4>
+                        <ul>
+                            <li><code>(2 + 8) + 7 = 10 + 7 = 17</code></li>
+                            <li>
+                                <code>2 + (8 + 7) = 2 + 15 = 17</code> (same result!)
+                            </li>
+                            <li><code>(5 × 2) × 3 = 10 × 3 = 30</code></li>
+                            <li>
+                                <code>5 × (2 × 3) = 5 × 6 = 30</code> (same result!)
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Distributive Property</h3>
+                        <p>
+                            <strong>Meaning:</strong> Multiplication distributes over
+                            addition/subtraction
+                        </p>
+                        <ul>
+                            <li><code>a(b + c) = ab + ac</code></li>
+                            <li><code>2(x + 3) = 2x + 6</code></li>
+                            <li>
+                                <strong>Reverse:</strong>
+                                <code>ab + ac = a(b + c)</code> (factoring)
+                            </li>
+                        </ul>
+
+                        <h4>Visual Understanding:</h4>
+                        <p>
+                            Think of <code>3(4 + 2)</code> as "3 groups of (4 + 2)" = "3
+                            groups of 4" + "3 groups of 2"
+                        </p>
+
+                        <h4>Extended Distributive Examples:</h4>
+                        <p><code>(x + 2)(y + 3) = xy + 3x + 2y + 6</code></p>
+                        <p>
+                            <strong>FOIL Method:</strong> First, Outer, Inner, Last
+                            terms
+                        </p>
+                    </div>
+
+                    <div>
+                        <h4>Step-by-Step Examples:</h4>
+                        <ul>
+                            <li><code>3(5 + 2) = 3(5) + 3(2) = 15 + 6 = 21</code></li>
+                            <li><code>x(y + 4) = xy + 4x</code></li>
+                            <li>
+                                <code>-2(3x - 1) = -6x + 2</code> (watch the signs!)
+                            </li>
+                        </ul>
+
+                        <h4>Common Factoring Examples:</h4>
+                        <ul>
+                            <li><code>6x + 9 = 3(2x + 3)</code></li>
+                            <li><code>10y - 15 = 5(2y - 3)</code></li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="fraction-operations" class="operations-block">
+                <h2>3. Fraction Operations</h2>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Basic Fraction Operations</h3>
+                        <dl>
+                            <dt><strong>Addition:</strong></dt>
+                            <dd><code>a/c + b/c = (a+b)/c</code></dd>
+                            <dd>Example: <code>2/5 + 3/5 = 5/5 = 1</code></dd>
+
+                            <dt><strong>Subtraction:</strong></dt>
+                            <dd><code>a/c - b/c = (a-b)/c</code></dd>
+                            <dd>Example: <code>7/8 - 3/8 = 4/8 = 1/2</code></dd>
+                        </dl>
+                    </div>
+
+                    <div>
+                        <dl>
+                            <dt><strong>Multiplication:</strong></dt>
+                            <dd><code>a/b × c/d = ac/bd</code></dd>
+                            <dd>Example: <code>2/3 × 4/5 = 8/15</code></dd>
+
+                            <dt><strong>Division:</strong></dt>
+                            <dd><code>a/b ÷ c/d = a/b × d/c</code></dd>
+                            <dd>Example: <code>2/3 ÷ 4/5 = 5/6</code></dd>
+                        </dl>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Working with Different Denominators</h3>
+                        <h4>Finding Common Denominators:</h4>
+                        <p>
+                            <strong>Method:</strong> Find the Least Common Multiple
+                            (LCM) of denominators
+                        </p>
+
+                        <h5>Example: <code>1/4 + 1/6</code></h5>
+                        <ol>
+                            <li>Find LCM of 4 and 6: <code>LCM(4,6) = 12</code></li>
+                            <li>
+                                Convert fractions: <code>1/4 = 3/12</code>,
+                                <code>1/6 = 2/12</code>
+                            </li>
+                            <li>Add: <code>3/12 + 2/12 = 5/12</code></li>
+                        </ol>
+
+                        <h4>Quick LCM Methods:</h4>
+                        <ul>
+                            <li>
+                                <strong>Small numbers:</strong> List multiples until you
+                                find common one
+                            </li>
+                            <li>
+                                <strong>One divides other:</strong> LCM is the larger
+                                number
+                            </li>
+                            <li>
+                                <strong>Coprime numbers:</strong> LCM is their product
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Simplifying Fractions</h3>
+                        <h4>Greatest Common Factor (GCF) Method:</h4>
+                        <p>
+                            <strong>Goal:</strong> Divide both numerator and denominator
+                            by their GCF
+                        </p>
+
+                        <h5>Example: <code>12/18</code></h5>
+                        <ol>
+                            <li>Find factors of 12: 1, 2, 3, 4, 6, 12</li>
+                            <li>Find factors of 18: 1, 2, 3, 6, 9, 18</li>
+                            <li>GCF = 6 (largest common factor)</li>
+                            <li>Simplify: <code>12/18 = (12÷6)/(18÷6) = 2/3</code></li>
+                        </ol>
+
+                        <h4>Mixed Numbers and Improper Fractions:</h4>
+                        <ul>
+                            <li>
+                                <strong>Mixed to improper:</strong>
+                                <code>2⅓ = (2×3+1)/3 = 7/3</code>
+                            </li>
+                            <li>
+                                <strong>Improper to mixed:</strong>
+                                <code>7/3 = 2⅓</code> (divide: 7÷3 = 2 remainder 1)
+                            </li>
+                        </ul>
+
+                        <h4>Why Simplify?</h4>
+                        <ul>
+                            <li>Easier to work with smaller numbers</li>
+                            <li>Standard mathematical convention</li>
+                            <li>Makes comparison easier</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="exponents-radicals" class="parallel-concepts">
+                <h2>4. Exponents and Radicals</h2>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Basic Exponent Rules</h3>
+                        <table border="1">
+                            <thead>
+                                <tr>
+                                    <th>Rule Name</th>
+                                    <th>Formula</th>
+                                    <th>Example</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>Product Rule</td>
+                                    <td><code>x^a × x^b = x^(a+b)</code></td>
+                                    <td><code>x³ × x² = x⁵</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Quotient Rule</td>
+                                    <td><code>x^a ÷ x^b = x^(a-b)</code></td>
+                                    <td><code>x⁵ ÷ x² = x³</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Power Rule</td>
+                                    <td><code>(x^a)^b = x^(ab)</code></td>
+                                    <td><code>(x³)² = x⁶</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Zero Power</td>
+                                    <td><code>x^0 = 1</code></td>
+                                    <td><code>5^0 = 1</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Negative Power</td>
+                                    <td><code>x^(-a) = 1/x^a</code></td>
+                                    <td><code>x^(-2) = 1/x²</code></td>
+                                </tr>
+                                <tr>
+                                    <td>Fractional Power</td>
+                                    <td><code>x^(1/n) = ⁿ√x</code></td>
+                                    <td><code>x^(1/2) = √x</code></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div>
+                        <h3>Radical Rules</h3>
+                        <p>
+                            <strong>Key insight:</strong> Radicals are fractional
+                            exponents!
+                        </p>
+                        <ul>
+                            <li><code>√x = x^(1/2)</code></li>
+                            <li><code>∛x = x^(1/3)</code></li>
+                            <li><code>√(xy) = √x × √y</code></li>
+                            <li><code>√(x/y) = √x / √y</code></li>
+                            <li>
+                                <code>√(x²) = |x|</code> (absolute value because we need
+                                positive result)
+                            </li>
+                        </ul>
+
+                        <h4>Simplifying Strategy:</h4>
+                        <ol>
+                            <li>Find perfect square factors</li>
+                            <li>Pull them out: <code>√(4 × 3) = 2√3</code></li>
+                            <li>Example: <code>√50 = 5√2</code></li>
+                        </ol>
+
+                        <h4>Perfect Square Recognition:</h4>
+                        <p>
+                            Common perfect squares: 1, 4, 9, 16, 25, 36, 49, 64, 81,
+                            100, 121, 144...
+                        </p>
+
+                        <h4>Why √(x²) = |x|:</h4>
+                        <p>
+                            If x = -3, then x² = 9, and √9 = 3 (not -3). So we need |x|
+                            to ensure positive output.
+                        </p>
+                    </div>
+                </div>
+
+                <h4>Detailed Simplification Examples:</h4>
+                <ul>
+                    <li><code>√50 = √(25 × 2) = √25 × √2 = 5√2</code></li>
+                    <li><code>√72 = √(36 × 2) = 6√2</code></li>
+                    <li><code>√12 = √(4 × 3) = 2√3</code></li>
+                    <li><code>√32 = √(16 × 2) = 4√2</code></li>
+                </ul>
+            </section>
+
+            <section id="algebraic-expressions" class="foundation-block">
+                <h2>5. Algebraic Expressions</h2>
+
+                <h3>Terminology Breakdown</h3>
+                <dl>
+                    <dt><strong>Variable:</strong></dt>
+                    <dd>A letter representing an unknown number (x, y, z)</dd>
+
+                    <dt><strong>Coefficient:</strong></dt>
+                    <dd>
+                        The number in front of a variable (in 3x, the coefficient is 3)
+                    </dd>
+
+                    <dt><strong>Constant:</strong></dt>
+                    <dd>A number without a variable (5, -2, π)</dd>
+
+                    <dt><strong>Term:</strong></dt>
+                    <dd>A single mathematical expression (3x², -5y, 7)</dd>
+
+                    <dt><strong>Like Terms:</strong></dt>
+                    <dd>
+                        Terms with identical variable parts (3x² and -7x² are like
+                        terms)
+                    </dd>
+                </dl>
+
+                <h3>Combining Like Terms</h3>
+                <p>
+                    <strong>Strategy:</strong> Add/subtract coefficients, keep variable
+                    part the same
+                </p>
+                <h4>Examples:</h4>
+                <ul>
+                    <li><code>3x + 5x = 8x</code></li>
+                    <li><code>4x² - 7x² + 2x² = -x²</code></li>
+                    <li><code>2xy + 3x² - 5xy + x² = 4x² - 3xy</code></li>
+                </ul>
+
+                <h3>Identification Tricks</h3>
+                <p><strong>Cover the coefficients method:</strong></p>
+                <ul>
+                    <li>
+                        In <code>5x³y</code> and <code>-2x³y</code>, cover the 5 and -2
+                    </li>
+                    <li>Both have <code>x³y</code>, so they're like terms</li>
+                    <li>Result: <code>5x³y - 2x³y = 3x³y</code></li>
+                </ul>
+            </section>
+
+            <section id="polynomials-factoring" class="parallel-concepts">
+                <h2>6. Polynomials and Factoring</h2>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Polynomial Classification by Number of Terms</h3>
+                        <dl>
+                            <dt><strong>Monomial (1 term):</strong></dt>
+                            <dd>
+                                <code>5x³</code>, <code>-7</code>, <code>2xy²</code>
+                            </dd>
+
+                            <dt><strong>Binomial (2 terms):</strong></dt>
+                            <dd>
+                                <code>x + 3</code>, <code>2x² - 5y</code>,
+                                <code>3a - 4b</code>
+                            </dd>
+
+                            <dt><strong>Trinomial (3 terms):</strong></dt>
+                            <dd>
+                                <code>x² + 5x + 6</code>, <code>a² - 2ab + b²</code>
+                            </dd>
+
+                            <dt><strong>Polynomial (4+ terms):</strong></dt>
+                            <dd><code>x³ + 2x² - 5x + 1</code></dd>
+                        </dl>
+
+                        <h3>Degree of Polynomials</h3>
+                        <p><strong>Degree:</strong> Highest power of the variable</p>
+                        <ul>
+                            <li><code>3x⁴ + 2x² - 1</code> → Degree 4</li>
+                            <li>
+                                <code>5x²y³ + 3xy</code> → Degree 5 (2+3 from first
+                                term)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Operations with Polynomials</h3>
+
+                        <h4>Addition:</h4>
+                        <p>Combine like terms</p>
+                        <code>(2x² + 3x - 1) + (x² - 5x + 4) = 3x² - 2x + 3</code>
+
+                        <h4>Subtraction:</h4>
+                        <p>Distribute the negative, then combine like terms</p>
+                        <code>(2x² + 3x - 1) - (x² - 5x + 4) = x² + 8x - 5</code>
+
+                        <h4>Multiplication:</h4>
+                        <h5>Monomial × Polynomial:</h5>
+                        <code>3x(2x² + 5x - 1) = 6x³ + 15x² - 3x</code>
+
+                        <h5>Binomial × Binomial (FOIL):</h5>
+                        <code>(x + 3)(x + 5) = x² + 8x + 15</code>
+                        <ul>
+                            <li><strong>F</strong>irst: x × x = x²</li>
+                            <li><strong>O</strong>uter: x × 5 = 5x</li>
+                            <li><strong>I</strong>nner: 3 × x = 3x</li>
+                            <li><strong>L</strong>ast: 3 × 5 = 15</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Factoring Techniques</h3>
+
+                        <h4>Greatest Common Factor (GCF)</h4>
+                        <p><strong>Goal:</strong> Pull out the largest common factor</p>
+
+                        <h5>Step-by-Step Process:</h5>
+                        <p><strong>Example:</strong> <code>15x²y + 10xy²</code></p>
+                        <ol>
+                            <li>Break down coefficients: 15 = 3×5, 10 = 2×5</li>
+                            <li>Common coefficient: 5</li>
+                            <li>Common variables: x¹, y¹ (lowest powers)</li>
+                            <li>GCF = 5xy</li>
+                            <li>Factor: <code>5xy(3x + 2y)</code></li>
+                            <li>Check: Expand to verify ✓</li>
+                        </ol>
+
+                        <h5>More Examples:</h5>
+                        <ul>
+                            <li><code>12x³ = 4x² · 3x</code></li>
+                            <li><code>6x² + 9x = 3x(2x + 3)</code></li>
+                            <li><code>4a²b - 8ab² = 4ab(a - 2b)</code></li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Special Factoring Patterns</h4>
+
+                        <h5>Difference of Squares</h5>
+                        <p>
+                            <strong>Pattern:</strong>
+                            <code>a² - b² = (a + b)(a - b)</code>
+                        </p>
+                        <p>
+                            <strong>Clues:</strong> Two terms, both perfect squares,
+                            subtraction
+                        </p>
+
+                        <h6>Examples:</h6>
+                        <ul>
+                            <li><code>x² - 9 = (x + 3)(x - 3)</code></li>
+                            <li><code>25x² - 16 = (5x + 4)(5x - 4)</code></li>
+                            <li><code>4a² - 25b² = (2a + 5b)(2a - 5b)</code></li>
+                        </ul>
+
+                        <h5>Perfect Square Trinomial</h5>
+                        <p>
+                            <strong>Pattern:</strong>
+                            <code>a² ± 2ab + b² = (a ± b)²</code>
+                        </p>
+                        <p><strong>Test:</strong> Middle term = 2×√(first)×√(last)</p>
+
+                        <h6>Examples:</h6>
+                        <ul>
+                            <li><code>x² + 10x + 25 = (x + 5)²</code></li>
+                            <li><code>4x² - 12x + 9 = (2x - 3)²</code></li>
+                            <li><code>9y² + 30y + 25 = (3y + 5)²</code></li>
+                        </ul>
+
+                        <h5>General Trinomial Factoring</h5>
+                        <p><strong>For:</strong> <code>ax² + bx + c</code></p>
+                        <p>
+                            <strong>When a = 1:</strong> Find two numbers that multiply
+                            to c and add to b
+                        </p>
+                        <p>
+                            <strong>Example:</strong>
+                            <code>x² + 7x + 12 = (x + 3)(x + 4)</code>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Algebraic Fractions</h3>
+                        <h4>Simplifying by Factoring and Canceling:</h4>
+                        <ul>
+                            <li><code>6x²/9x = 2x/3</code> (cancel common factors)</li>
+                            <li>
+                                <code>(x² - 4)/(x + 2) = (x+2)(x-2)/(x+2) = x - 2</code>
+                            </li>
+                            <li>
+                                <code
+                                    >(x² - 9)/(x² + 6x + 9) = (x-3)(x+3)/(x+3)² =
+                                    (x-3)/(x+3)</code
+                                >
+                            </li>
+                        </ul>
+
+                        <h4>Key Rule:</h4>
+                        <p>
+                            You can only cancel <strong>factors</strong> (things being
+                            multiplied), never <strong>terms</strong> (things being
+                            added/subtracted).
+                        </p>
+                        <p><strong>Wrong:</strong> <code>(x+3)/(x+5) ≠ 3/5</code></p>
+                    </div>
+
+                    <div>
+                        <h4>Adding Algebraic Fractions:</h4>
+                        <p>
+                            <strong>Same denominator:</strong>
+                            <code>3/x + 5/x = 8/x</code>
+                        </p>
+
+                        <p><strong>Different denominators:</strong></p>
+                        <p><code>2/x + 3/(x+1) = ?</code></p>
+
+                        <h5>Step-by-Step:</h5>
+                        <ol>
+                            <li>Find LCD: <code>x(x+1)</code></li>
+                            <li>Convert: <code>2/x = 2(x+1)/[x(x+1)]</code></li>
+                            <li>Convert: <code>3/(x+1) = 3x/[x(x+1)]</code></li>
+                            <li>
+                                Add:
+                                <code>[2(x+1) + 3x]/[x(x+1)] = (5x+2)/[x(x+1)]</code>
+                            </li>
+                        </ol>
+
+                        <h4>Multiplying/Dividing Algebraic Fractions:</h4>
+                        <ul>
+                            <li>
+                                <strong>Multiply:</strong>
+                                <code>(a/b) × (c/d) = ac/bd</code>
+                            </li>
+                            <li>
+                                <strong>Divide:</strong>
+                                <code>(a/b) ÷ (c/d) = (a/b) × (d/c)</code>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="equations-inequalities" class="operations-block">
+                <h2>7. Equations and Inequalities</h2>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Solving Linear Equations</h3>
+                        <h4>General Strategy:</h4>
+                        <ol>
+                            <li>Clear fractions (multiply by LCD)</li>
+                            <li>Use distributive property</li>
+                            <li>Combine like terms on each side</li>
+                            <li>Get variables on one side, constants on other</li>
+                            <li>Divide by coefficient of variable</li>
+                        </ol>
+
+                        <h4>Worked Example:</h4>
+                        <p><code>3(x + 2) - 5 = 2x + 1</code></p>
+                        <ol>
+                            <li><code>3x + 6 - 5 = 2x + 1</code> (distribute)</li>
+                            <li><code>3x + 1 = 2x + 1</code> (combine like terms)</li>
+                            <li><code>3x - 2x = 1 - 1</code> (move terms)</li>
+                            <li><code>x = 0</code> (solution)</li>
+                        </ol>
+                    </div>
+
+                    <div>
+                        <h3>Inequalities</h3>
+                        <p>
+                            <strong>Key Rule:</strong> When multiplying or dividing by a
+                            negative number, flip the inequality sign!
+                        </p>
+
+                        <h4>Example:</h4>
+                        <p><code>-2x + 3 > 7</code></p>
+                        <ol>
+                            <li><code>-2x > 4</code> (subtract 3)</li>
+                            <li><code>x < -2</code> (divide by -2, flip sign)</li>
+                        </ol>
+
+                        <h4>Common Inequality Types:</h4>
+                        <ul>
+                            <li><code>></code> greater than</li>
+                            <li><code><</code> less than</li>
+                            <li><code>≥</code> greater than or equal</li>
+                            <li><code>≤</code> less than or equal</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Quadratic Equations</h3>
+                        <p>
+                            <strong>Standard Form:</strong>
+                            <code>ax² + bx + c = 0</code>
+                        </p>
+
+                        <h4>Method 1: Square Root Method</h4>
+                        <p><strong>When:</strong> No middle term OR vertex form</p>
+
+                        <h5>Type A: <code>ax² = k</code></h5>
+                        <p><strong>Example:</strong> <code>4x² = 36</code></p>
+                        <ol>
+                            <li>Divide: <code>x² = 9</code></li>
+                            <li>Square root: <code>x = ±3</code></li>
+                        </ol>
+
+                        <h5>Type B: <code>a(x - h)² = k</code></h5>
+                        <p><strong>Example:</strong> <code>3(x - 2)² = 12</code></p>
+                        <ol>
+                            <li>Divide: <code>(x - 2)² = 4</code></li>
+                            <li>Square root: <code>x - 2 = ±2</code></li>
+                            <li>Solve: <code>x = 4</code> or <code>x = 0</code></li>
+                        </ol>
+
+                        <h5>Type C: Perfect Square Trinomial</h5>
+                        <p><strong>Example:</strong> <code>x² + 6x + 9 = 16</code></p>
+                        <ol>
+                            <li>Recognize: <code>(x + 3)² = 16</code></li>
+                            <li>Square root: <code>x + 3 = ±4</code></li>
+                            <li>Solve: <code>x = 1</code> or <code>x = -7</code></li>
+                        </ol>
+                    </div>
+
+                    <div>
+                        <h4>Method 2: Factoring</h4>
+                        <p><strong>When:</strong> Expression factors easily</p>
+                        <p><strong>Example:</strong> <code>x² - 5x + 6 = 0</code></p>
+                        <ol>
+                            <li>Factor: <code>(x - 2)(x - 3) = 0</code></li>
+                            <li>Set each factor = 0:</li>
+                            <li><code>x = 2</code> or <code>x = 3</code></li>
+                        </ol>
+
+                        <h4>Method 3: Quadratic Formula</h4>
+                        <p><strong>When:</strong> Factoring is difficult</p>
+                        <p><code>x = [-b ± √(b² - 4ac)] / (2a)</code></p>
+
+                        <h4>Decision Strategy:</h4>
+                        <ol>
+                            <li><strong>Square root:</strong> if no middle term</li>
+                            <li>
+                                <strong>Factoring:</strong> if small integer
+                                coefficients
+                            </li>
+                            <li><strong>Formula:</strong> when others fail</li>
+                        </ol>
+
+                        <h4>The Discriminant: <code>b² - 4ac</code></h4>
+                        <ul>
+                            <li><strong>Positive:</strong> Two real solutions</li>
+                            <li><strong>Zero:</strong> One repeated solution</li>
+                            <li><strong>Negative:</strong> Two complex solutions</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <section id="complex-numbers" class="advanced-block">
+                <h2>8. Complex Numbers</h2>
+
+                <div class="col-2">
+                    <div>
+                        <h3>Foundation</h3>
+                        <p><strong>Imaginary unit:</strong> <code>i = √(-1)</code></p>
+                        <p><strong>Key property:</strong> <code>i² = -1</code></p>
+
+                        <h3>Powers of i Pattern</h3>
+                        <table border="1">
+                            <thead>
+                                <tr>
+                                    <th>Power</th>
+                                    <th>Value</th>
+                                    <th>Pattern</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>i¹</td>
+                                    <td>i</td>
+                                    <td rowspan="4">Repeats every 4</td>
+                                </tr>
+                                <tr>
+                                    <td>i²</td>
+                                    <td>-1</td>
+                                </tr>
+                                <tr>
+                                    <td>i³</td>
+                                    <td>-i</td>
+                                </tr>
+                                <tr>
+                                    <td>i⁴</td>
+                                    <td>1</td>
+                                </tr>
+                                <tr>
+                                    <td>i⁵</td>
+                                    <td>i</td>
+                                    <td>Same as i¹</td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3>Standard Form</h3>
+                        <p><strong>Complex number:</strong> <code>a + bi</code></p>
+                        <ul>
+                            <li><strong>a</strong> = real part</li>
+                            <li><strong>bi</strong> = imaginary part</li>
+                            <li>
+                                Examples: <code>3 + 2i</code>, <code>-1 + 4i</code>,
+                                <code>5</code> (real), <code>3i</code> (pure imaginary)
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h3>Operations with Complex Numbers</h3>
+
+                        <h4>Addition/Subtraction:</h4>
+                        <p>Combine real parts and imaginary parts separately</p>
+                        <ul>
+                            <li>
+                                <code
+                                    >(3 + 2i) + (1 + 4i) = (3+1) + (2i+4i) = 4 +
+                                    6i</code
+                                >
+                            </li>
+                            <li>
+                                <code
+                                    >(5 + 3i) - (2 + i) = (5-2) + (3i-i) = 3 + 2i</code
+                                >
+                            </li>
+                        </ul>
+
+                        <h4>Multiplication (FOIL):</h4>
+                        <p>Use distributive property, remember <code>i² = -1</code></p>
+                        <p><code>(2 + 3i)(1 + 4i)</code> step-by-step:</p>
+                        <ul>
+                            <li><strong>F</strong>irst: <code>2 × 1 = 2</code></li>
+                            <li><strong>O</strong>uter: <code>2 × 4i = 8i</code></li>
+                            <li><strong>I</strong>nner: <code>3i × 1 = 3i</code></li>
+                            <li>
+                                <strong>L</strong>ast:
+                                <code>3i × 4i = 12i² = 12(-1) = -12</code>
+                            </li>
+                            <li>
+                                <strong>Combine:</strong>
+                                <code>2 + 8i + 3i - 12 = -10 + 11i</code>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-2">
+                    <div>
+                        <h4>Complex Conjugate:</h4>
+                        <p>
+                            For <code>a + bi</code>, the conjugate is
+                            <code>a - bi</code>
+                        </p>
+                        <p>
+                            <strong>Property:</strong>
+                            <code>(a + bi)(a - bi) = a² + b²</code> (always real!)
+                        </p>
+                        <p>
+                            <strong>Example:</strong>
+                            <code
+                                >(3 + 2i)(3 - 2i) = 9 - 6i + 6i - 4i² = 9 - 4(-1) = 9 +
+                                4 = 13</code
+                            >
+                        </p>
+
+                        <h3>When Do Complex Numbers Appear?</h3>
+                        <ul>
+                            <li>
+                                <strong>Quadratic equations:</strong> When
+                                <code>b² - 4ac < 0</code>
+                            </li>
+                            <li>Example: <code>x² + 1 = 0 → x = ±i</code></li>
+                            <li>
+                                <strong>Electrical engineering:</strong> AC circuits
+                            </li>
+                            <li>
+                                <strong>Physics:</strong> Wave functions, oscillations
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4>Division:</h4>
+                        <p>
+                            Multiply by conjugate of denominator to eliminate imaginary
+                            parts from bottom
+                        </p>
+                        <p><code>(2 + i)/(1 + 2i)</code> step-by-step:</p>
+                        <ol>
+                            <li>
+                                Multiply by conjugate:
+                                <code>(2 + i)/(1 + 2i) × (1 - 2i)/(1 - 2i)</code>
+                            </li>
+                            <li>
+                                Numerator:
+                                <code
+                                    >(2 + i)(1 - 2i) = 2 - 4i + i - 2i² = 2 - 3i + 2 = 4
+                                    - 3i</code
+                                >
+                            </li>
+                            <li>
+                                Denominator:
+                                <code>(1 + 2i)(1 - 2i) = 1 - 4i² = 1 + 4 = 5</code>
+                            </li>
+                            <li>Result: <code>(4 - 3i)/5 = 4/5 - 3i/5</code></li>
+                        </ol>
+                    </div>
+                </div>
+            </section>
+
+            <section
+                id="pattern-recognition"
+                class="parallel-concepts page-break-after">
+                <h2>9. Pattern Recognition Guide</h2>
+
+                <div class="col-2">
+                    <div class="wide">
+                        <h3>Equation Types and Solution Methods</h3>
+                        <dl>
+                            <dt><strong>Linear:</strong> <code>ax + b = c</code></dt>
+                            <dd>
+                                Example: <code>3x + 5 = 14</code> →
+                                <strong>Method:</strong> Isolate variable
+                            </dd>
+
+                            <dt>
+                                <strong>Simple Quadratic:</strong> <code>ax² = c</code>
+                            </dt>
+                            <dd>
+                                Example: <code>4x² = 36</code> →
+                                <strong>Method:</strong> Square root method
+                            </dd>
+
+                            <dt>
+                                <strong>Vertex Form:</strong> <code>a(x + h)² = k</code>
+                            </dt>
+                            <dd>
+                                Example: <code>3(x - 2)² = 12</code> →
+                                <strong>Method:</strong> Square root method
+                            </dd>
+
+                            <dt>
+                                <strong>Factorable Quadratic:</strong>
+                                <code>x² + bx + c = 0</code>
+                            </dt>
+                            <dd>
+                                Example: <code>x² + 5x + 6 = 0</code> →
+                                <strong>Method:</strong> Factor if possible
+                            </dd>
+
+                            <dt>
+                                <strong>General Quadratic:</strong>
+                                <code>ax² + bx + c = 0</code>
+                            </dt>
+                            <dd>
+                                Example: <code>2x² + 3x - 1 = 0</code> →
+                                <strong>Method:</strong> Quadratic formula
+                            </dd>
+                        </dl>
+                    </div>
+
+                    <div>
+                        <h3>Factoring Pattern Recognition</h3>
+
+                        <h4>The Factoring Decision Tree:</h4>
+
+                        <h5>Step 1: Count the Terms</h5>
+                        <dl>
+                            <dt><strong>1 Term:</strong> <code>12x³</code></dt>
+                            <dd>Factor into pieces: <code>12x³ = 4x² · 3x</code></dd>
+
+                            <dt><strong>2 Terms:</strong> <code>x² - 9</code></dt>
+                            <dd>
+                                Check if both are perfect squares → Difference of
+                                squares
+                            </dd>
+                            <dd>
+                                Check if both are perfect cubes → Sum/difference of
+                                cubes
+                            </dd>
+
+                            <dt><strong>3 Terms:</strong> <code>x² + 5x + 6</code></dt>
+                            <dd>First check: Is it a perfect square trinomial?</dd>
+                            <dd>
+                                If not: Find two numbers that multiply to
+                                <code>c</code> and add to <code>b</code>
+                            </dd>
+
+                            <dt>
+                                <strong>4+ Terms:</strong> <code>xy + 2y + 3x + 6</code>
+                            </dt>
+                            <dd>Group terms in pairs and factor each group</dd>
+                        </dl>
+
+                        <h4>Pattern Recognition Shortcuts:</h4>
+
+                        <h5>Visual Clues:</h5>
+                        <ul>
+                            <li>
+                                <strong>Perfect squares:</strong> 1, 4, 9, 16, 25, 36,
+                                49, 64, 81, 100...
+                            </li>
+                            <li>
+                                <strong>Perfect cubes:</strong> 1, 8, 27, 64, 125,
+                                216...
+                            </li>
+                            <li>
+                                <strong>Same coefficients?</strong>
+                                <code>6x + 6y = 6(x + y)</code>
+                            </li>
+                            <li>
+                                <strong>Opposite signs?</strong>
+                                <code>x² - 4 = (x+2)(x-2)</code>
+                            </li>
+                        </ul>
+
+                        <h5>The "Factor-First" Rule:</h5>
+                        <p><strong>Always check for GCF first!</strong></p>
+                        <ul>
+                            <li><code>2x² - 8 = 2(x² - 4) = 2(x+2)(x-2)</code></li>
+                            <li>
+                                <code>3x² + 12x + 12 = 3(x² + 4x + 4) = 3(x + 2)²</code>
+                            </li>
+                        </ul>
+
+                        <h3>Problem-Solving Strategy</h3>
+                        <ol>
+                            <li>
+                                <strong>GCF first:</strong> Factor out common factors
+                            </li>
+                            <li>
+                                <strong>Count terms:</strong> Use the decision tree
+                                above
+                            </li>
+                            <li>
+                                <strong>Apply pattern:</strong> Use the matching method
+                            </li>
+                            <li>
+                                <strong>Check by expanding:</strong> Multiply out to
+                                verify
+                            </li>
+                            <li>
+                                <strong>Look for more factoring:</strong> Can you factor
+                                further?
+                            </li>
+                        </ol>
+
+                        <h4>Three-Term Factoring Strategies:</h4>
+
+                        <h5>When a = 1: <code>x² + bx + c</code></h5>
+                        <p><strong>Find two numbers that:</strong></p>
+                        <ul>
+                            <li>Multiply to give <code>c</code></li>
+                            <li>Add to give <code>b</code></li>
+                        </ul>
+                        <p><strong>Example:</strong> <code>x² + 7x + 12</code></p>
+                        <p>Need: multiply to 12, add to 7 → 3 and 4</p>
+                        <p><strong>Result:</strong> <code>(x + 3)(x + 4)</code></p>
+
+                        <h5>When a ≠ 1: <code>2x² + 7x + 3</code></h5>
+                        <p>
+                            <strong>Strategy:</strong> Trial and error with factor pairs
+                        </p>
+                        <ul>
+                            <li>Factors of 2: (2x, x)</li>
+                            <li>Factors of 3: (3, 1) or (-3, -1)</li>
+                            <li>Try: <code>(2x + 1)(x + 3)</code></li>
+                            <li>
+                                Check: <code>2x² + 6x + x + 3 = 2x² + 7x + 3</code> ✓
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-1">
+                    <h3>Common Mistakes to Avoid</h3>
+                    <div class="col-2">
+                        <div>
+                            <ul>
+                                <li>
+                                    <strong>Sign errors:</strong>
+                                    <code>-(x - 3) = -x + 3</code>, not
+                                    <code>-x - 3</code>
+                                </li>
+                                <li>
+                                    <strong>Exponent mistakes:</strong>
+                                    <code>(xy)² = x²y²</code>, not <code>xy²</code>
+                                </li>
+                                <li>
+                                    <strong>Radical errors:</strong>
+                                    <code>√(a + b) ≠ √a + √b</code>
+                                </li>
+                            </ul>
+                        </div>
+                        <div>
+                            <ul>
+                                <li>
+                                    <strong>Division by zero:</strong> Always check that
+                                    denominators ≠ 0
+                                </li>
+                                <li>
+                                    <strong>Inequality flipping:</strong> Remember to
+                                    flip when multiplying/dividing by negatives
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <footer class="page-break-before">
+            <h2>Quick Reference Summary</h2>
+            <h3>Key Formulas:</h3>
             <ul>
-              <li>
-                <strong>Wrong:</strong>
-                <code>2 + 3 × 4 = (2 + 3) × 4 = 5 × 4 = 20</code>
-              </li>
-              <li>
-                <strong>Right:</strong>
-                <code>2 + 3 × 4 = 2 + (3 × 4) = 2 + 12 = 14</code>
-              </li>
-            </ul>
-
-            <h4>Step-by-Step Examples:</h4>
-            <ul>
-              <li>
-                <code>2 + 3 × 4 = 2 + 12 = 14</code> (multiply first, then add)
-              </li>
-              <li>
-                <code>2(3 + 4) = 2(7) = 14</code> (parentheses first, then multiply)
-              </li>
-              <li>
-                <code>2³ + 4 × 3 = 8 + 12 = 20</code> (exponent first, then
-                multiply, then add)
-              </li>
-              <li>
-                <code>10 ÷ 2 × 5 = 5 × 5 = 25</code> (left to right for same
-                priority operations)
-              </li>
-            </ul>
-
-            <h4>Fraction Bar Acts Like Parentheses:</h4>
-            <p><code>2 + 3 / 4 + 5 = (2 + 3) / (4 + 5) = 5/9</code></p>
-            <p>Everything above and below the fraction bar is grouped together.</p>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h3>Negative Numbers</h3>
-            <h4>Key Rules:</h4>
-            <ul>
-              <li>
-                <strong>Adding negatives:</strong>
-                <code>5 + (-3) = 5 - 3 = 2</code>
-              </li>
-              <li>
-                <strong>Subtracting negatives:</strong>
-                <code>5 - (-3) = 5 + 3 = 8</code>
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4>Sign Multiplication:</h4>
-            <ul>
-              <li>Same signs = positive: <code>(-2)(-3) = 6</code></li>
-              <li>Different signs = negative: <code>(-2)(3) = -6</code></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="properties-operations" class="operations-block">
-        <h2>2. Properties of Operations</h2>
-
-        <div class="col-2">
-          <div>
-            <h3>Commutative Property</h3>
-            <p><strong>Meaning:</strong> Order doesn't matter</p>
-            <ul>
-              <li><strong>Addition:</strong> <code>a + b = b + a</code></li>
-              <li><strong>Multiplication:</strong> <code>a × b = b × a</code></li>
-              <li>
-                <strong>Note:</strong> Division and subtraction are NOT commutative!
-              </li>
-            </ul>
-
-            <h4>Why This Matters:</h4>
-            <p>
-              This property lets you rearrange addition and multiplication problems
-              to make them easier to solve mentally.
-            </p>
-
-            <h3>Associative Property</h3>
-            <p><strong>Meaning:</strong> Grouping doesn't matter</p>
-            <ul>
-              <li>
-                <strong>Addition:</strong>
-                <code>(a + b) + c = a + (b + c)</code>
-              </li>
-              <li>
-                <strong>Multiplication:</strong>
-                <code>(a × b) × c = a × (b × c)</code>
-              </li>
-            </ul>
-
-            <h4>Mental Math Trick:</h4>
-            <p>
-              For <code>25 × 4 × 7</code>, group as
-              <code>(25 × 4) × 7 = 100 × 7 = 700</code>
-            </p>
-          </div>
-
-          <div>
-            <h4>Real Examples:</h4>
-            <ul>
-              <li><code>3 + 5 = 5 + 3 = 8</code> ✓</li>
-              <li><code>4 × 7 = 7 × 4 = 28</code> ✓</li>
-              <li><code>8 - 3 ≠ 3 - 8</code> (5 ≠ -5) ✗</li>
-              <li><code>12 ÷ 4 ≠ 4 ÷ 12</code> (3 ≠ 1/3) ✗</li>
-            </ul>
-
-            <h4>Practical Examples:</h4>
-            <ul>
-              <li><code>(2 + 8) + 7 = 10 + 7 = 17</code></li>
-              <li><code>2 + (8 + 7) = 2 + 15 = 17</code> (same result!)</li>
-              <li><code>(5 × 2) × 3 = 10 × 3 = 30</code></li>
-              <li><code>5 × (2 × 3) = 5 × 6 = 30</code> (same result!)</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h3>Distributive Property</h3>
-            <p>
-              <strong>Meaning:</strong> Multiplication distributes over
-              addition/subtraction
-            </p>
-            <ul>
-              <li><code>a(b + c) = ab + ac</code></li>
-              <li><code>2(x + 3) = 2x + 6</code></li>
-              <li>
-                <strong>Reverse:</strong>
-                <code>ab + ac = a(b + c)</code> (factoring)
-              </li>
-            </ul>
-
-            <h4>Visual Understanding:</h4>
-            <p>
-              Think of <code>3(4 + 2)</code> as "3 groups of (4 + 2)" = "3 groups of
-              4" + "3 groups of 2"
-            </p>
-
-            <h4>Extended Distributive Examples:</h4>
-            <p><code>(x + 2)(y + 3) = xy + 3x + 2y + 6</code></p>
-            <p><strong>FOIL Method:</strong> First, Outer, Inner, Last terms</p>
-          </div>
-
-          <div>
-            <h4>Step-by-Step Examples:</h4>
-            <ul>
-              <li><code>3(5 + 2) = 3(5) + 3(2) = 15 + 6 = 21</code></li>
-              <li><code>x(y + 4) = xy + 4x</code></li>
-              <li><code>-2(3x - 1) = -6x + 2</code> (watch the signs!)</li>
-            </ul>
-
-            <h4>Common Factoring Examples:</h4>
-            <ul>
-              <li><code>6x + 9 = 3(2x + 3)</code></li>
-              <li><code>10y - 15 = 5(2y - 3)</code></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="fraction-operations" class="operations-block">
-        <h2>3. Fraction Operations</h2>
-
-        <div class="col-2">
-          <div>
-            <h3>Basic Fraction Operations</h3>
-            <dl>
-              <dt><strong>Addition:</strong></dt>
-              <dd><code>a/c + b/c = (a+b)/c</code></dd>
-              <dd>Example: <code>2/5 + 3/5 = 5/5 = 1</code></dd>
-              
-              <dt><strong>Subtraction:</strong></dt>
-              <dd><code>a/c - b/c = (a-b)/c</code></dd>
-              <dd>Example: <code>7/8 - 3/8 = 4/8 = 1/2</code></dd>
-            </dl>
-          </div>
-          
-          <div>
-            <dl>
-              <dt><strong>Multiplication:</strong></dt>
-              <dd><code>a/b × c/d = ac/bd</code></dd>
-              <dd>Example: <code>2/3 × 4/5 = 8/15</code></dd>
-              
-              <dt><strong>Division:</strong></dt>
-              <dd><code>a/b ÷ c/d = a/b × d/c</code></dd>
-              <dd>Example: <code>2/3 ÷ 4/5 = 5/6</code></dd>
-            </dl>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h3>Working with Different Denominators</h3>
-            <h4>Finding Common Denominators:</h4>
-            <p><strong>Method:</strong> Find the Least Common Multiple (LCM) of denominators</p>
-            
-            <h5>Example: <code>1/4 + 1/6</code></h5>
-            <ol>
-              <li>Find LCM of 4 and 6: <code>LCM(4,6) = 12</code></li>
-              <li>Convert fractions: <code>1/4 = 3/12</code>, <code>1/6 = 2/12</code></li>
-              <li>Add: <code>3/12 + 2/12 = 5/12</code></li>
-            </ol>
-
-            <h4>Quick LCM Methods:</h4>
-            <ul>
-              <li><strong>Small numbers:</strong> List multiples until you find common one</li>
-              <li><strong>One divides other:</strong> LCM is the larger number</li>
-              <li><strong>Coprime numbers:</strong> LCM is their product</li>
-            </ul>
-          </div>
-          
-          <div>
-            <h3>Simplifying Fractions</h3>
-            <h4>Greatest Common Factor (GCF) Method:</h4>
-            <p><strong>Goal:</strong> Divide both numerator and denominator by their GCF</p>
-            
-            <h5>Example: <code>12/18</code></h5>
-            <ol>
-              <li>Find factors of 12: 1, 2, 3, 4, 6, 12</li>
-              <li>Find factors of 18: 1, 2, 3, 6, 9, 18</li>
-              <li>GCF = 6 (largest common factor)</li>
-              <li>Simplify: <code>12/18 = (12÷6)/(18÷6) = 2/3</code></li>
-            </ol>
-            
-            <h4>Mixed Numbers and Improper Fractions:</h4>
-            <ul>
-              <li><strong>Mixed to improper:</strong> <code>2⅓ = (2×3+1)/3 = 7/3</code></li>
-              <li><strong>Improper to mixed:</strong> <code>7/3 = 2⅓</code> (divide: 7÷3 = 2 remainder 1)</li>
-            </ul>
-            
-            <h4>Why Simplify?</h4>
-            <ul>
-              <li>Easier to work with smaller numbers</li>
-              <li>Standard mathematical convention</li>
-              <li>Makes comparison easier</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="exponents-radicals" class="parallel-concepts">
-        <h2>4. Exponents and Radicals</h2>
-
-        <div class="col-2">
-          <div>
-            <h3>Basic Exponent Rules</h3>
-            <table border="1">
-              <thead>
-                <tr>
-                  <th>Rule Name</th>
-                  <th>Formula</th>
-                  <th>Example</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>Product Rule</td>
-                  <td><code>x^a × x^b = x^(a+b)</code></td>
-                  <td><code>x³ × x² = x⁵</code></td>
-                </tr>
-                <tr>
-                  <td>Quotient Rule</td>
-                  <td><code>x^a ÷ x^b = x^(a-b)</code></td>
-                  <td><code>x⁵ ÷ x² = x³</code></td>
-                </tr>
-                <tr>
-                  <td>Power Rule</td>
-                  <td><code>(x^a)^b = x^(ab)</code></td>
-                  <td><code>(x³)² = x⁶</code></td>
-                </tr>
-                <tr>
-                  <td>Zero Power</td>
-                  <td><code>x^0 = 1</code></td>
-                  <td><code>5^0 = 1</code></td>
-                </tr>
-                <tr>
-                  <td>Negative Power</td>
-                  <td><code>x^(-a) = 1/x^a</code></td>
-                  <td><code>x^(-2) = 1/x²</code></td>
-                </tr>
-                <tr>
-                  <td>Fractional Power</td>
-                  <td><code>x^(1/n) = ⁿ√x</code></td>
-                  <td><code>x^(1/2) = √x</code></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
-          <div>
-            <h3>Radical Rules</h3>
-            <p><strong>Key insight:</strong> Radicals are fractional exponents!</p>
-            <ul>
-              <li><code>√x = x^(1/2)</code></li>
-              <li><code>∛x = x^(1/3)</code></li>
-              <li><code>√(xy) = √x × √y</code></li>
-              <li><code>√(x/y) = √x / √y</code></li>
-              <li>
-                <code>√(x²) = |x|</code> (absolute value because we need positive
-                result)
-              </li>
-            </ul>
-
-            <h4>Simplifying Strategy:</h4>
-            <ol>
-              <li>Find perfect square factors</li>
-              <li>Pull them out: <code>√(4 × 3) = 2√3</code></li>
-              <li>Example: <code>√50 = 5√2</code></li>
-            </ol>
-
-            <h4>Perfect Square Recognition:</h4>
-            <p>
-              Common perfect squares: 1, 4, 9, 16, 25, 36, 49, 64, 81, 100, 121,
-              144...
-            </p>
-
-            <h4>Why √(x²) = |x|:</h4>
-            <p>
-              If x = -3, then x² = 9, and √9 = 3 (not -3). So we need |x| to ensure
-              positive output.
-            </p>
-          </div>
-        </div>
-
-        <h4>Detailed Simplification Examples:</h4>
-        <ul>
-          <li><code>√50 = √(25 × 2) = √25 × √2 = 5√2</code></li>
-          <li><code>√72 = √(36 × 2) = 6√2</code></li>
-          <li><code>√12 = √(4 × 3) = 2√3</code></li>
-          <li><code>√32 = √(16 × 2) = 4√2</code></li>
-        </ul>
-      </section>
-
-      <section id="algebraic-expressions" class="foundation-block">
-        <h2>5. Algebraic Expressions</h2>
-
-        <h3>Terminology Breakdown</h3>
-        <dl>
-          <dt><strong>Variable:</strong></dt>
-          <dd>A letter representing an unknown number (x, y, z)</dd>
-
-          <dt><strong>Coefficient:</strong></dt>
-          <dd>
-            The number in front of a variable (in 3x, the coefficient is 3)
-          </dd>
-
-          <dt><strong>Constant:</strong></dt>
-          <dd>A number without a variable (5, -2, π)</dd>
-
-          <dt><strong>Term:</strong></dt>
-          <dd>A single mathematical expression (3x², -5y, 7)</dd>
-
-          <dt><strong>Like Terms:</strong></dt>
-          <dd>
-            Terms with identical variable parts (3x² and -7x² are like terms)
-          </dd>
-        </dl>
-
-        <h3>Combining Like Terms</h3>
-        <p>
-          <strong>Strategy:</strong> Add/subtract coefficients, keep variable
-          part the same
-        </p>
-        <h4>Examples:</h4>
-        <ul>
-          <li><code>3x + 5x = 8x</code></li>
-          <li><code>4x² - 7x² + 2x² = -x²</code></li>
-          <li><code>2xy + 3x² - 5xy + x² = 4x² - 3xy</code></li>
-        </ul>
-
-        <h3>Identification Tricks</h3>
-        <p><strong>Cover the coefficients method:</strong></p>
-        <ul>
-          <li>
-            In <code>5x³y</code> and <code>-2x³y</code>, cover the 5 and -2
-          </li>
-          <li>Both have <code>x³y</code>, so they're like terms</li>
-          <li>Result: <code>5x³y - 2x³y = 3x³y</code></li>
-        </ul>
-      </section>
-
-      <section id="polynomials-factoring" class="parallel-concepts">
-        <h2>6. Polynomials and Factoring</h2>
-
-        <div class="col-2">
-          <div>
-            <h3>Polynomial Classification by Number of Terms</h3>
-            <dl>
-              <dt><strong>Monomial (1 term):</strong></dt>
-              <dd><code>5x³</code>, <code>-7</code>, <code>2xy²</code></dd>
-
-              <dt><strong>Binomial (2 terms):</strong></dt>
-              <dd>
-                <code>x + 3</code>, <code>2x² - 5y</code>, <code>3a - 4b</code>
-              </dd>
-
-              <dt><strong>Trinomial (3 terms):</strong></dt>
-              <dd><code>x² + 5x + 6</code>, <code>a² - 2ab + b²</code></dd>
-
-              <dt><strong>Polynomial (4+ terms):</strong></dt>
-              <dd><code>x³ + 2x² - 5x + 1</code></dd>
-            </dl>
-
-            <h3>Degree of Polynomials</h3>
-            <p><strong>Degree:</strong> Highest power of the variable</p>
-            <ul>
-              <li><code>3x⁴ + 2x² - 1</code> → Degree 4</li>
-              <li><code>5x²y³ + 3xy</code> → Degree 5 (2+3 from first term)</li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Operations with Polynomials</h3>
-
-            <h4>Addition:</h4>
-            <p>Combine like terms</p>
-            <code>(2x² + 3x - 1) + (x² - 5x + 4) = 3x² - 2x + 3</code>
-
-            <h4>Subtraction:</h4>
-            <p>Distribute the negative, then combine like terms</p>
-            <code>(2x² + 3x - 1) - (x² - 5x + 4) = x² + 8x - 5</code>
-
-            <h4>Multiplication:</h4>
-            <h5>Monomial × Polynomial:</h5>
-            <code>3x(2x² + 5x - 1) = 6x³ + 15x² - 3x</code>
-
-            <h5>Binomial × Binomial (FOIL):</h5>
-            <code>(x + 3)(x + 5) = x² + 8x + 15</code>
-            <ul>
-              <li><strong>F</strong>irst: x × x = x²</li>
-              <li><strong>O</strong>uter: x × 5 = 5x</li>
-              <li><strong>I</strong>nner: 3 × x = 3x</li>
-              <li><strong>L</strong>ast: 3 × 5 = 15</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h3>Factoring Techniques</h3>
-            
-            <h4>Greatest Common Factor (GCF)</h4>
-            <p><strong>Goal:</strong> Pull out the largest common factor</p>
-            
-            <h5>Step-by-Step Process:</h5>
-            <p><strong>Example:</strong> <code>15x²y + 10xy²</code></p>
-            <ol>
-              <li>Break down coefficients: 15 = 3×5, 10 = 2×5</li>
-              <li>Common coefficient: 5</li>
-              <li>Common variables: x¹, y¹ (lowest powers)</li>
-              <li>GCF = 5xy</li>
-              <li>Factor: <code>5xy(3x + 2y)</code></li>
-              <li>Check: Expand to verify ✓</li>
-            </ol>
-            
-            <h5>More Examples:</h5>
-            <ul>
-              <li><code>12x³ = 4x² · 3x</code></li>
-              <li><code>6x² + 9x = 3x(2x + 3)</code></li>
-              <li><code>4a²b - 8ab² = 4ab(a - 2b)</code></li>
-            </ul>
-          </div>
-          
-          <div>
-            <h4>Special Factoring Patterns</h4>
-            
-            <h5>Difference of Squares</h5>
-            <p><strong>Pattern:</strong> <code>a² - b² = (a + b)(a - b)</code></p>
-            <p><strong>Clues:</strong> Two terms, both perfect squares, subtraction</p>
-            
-            <h6>Examples:</h6>
-            <ul>
-              <li><code>x² - 9 = (x + 3)(x - 3)</code></li>
-              <li><code>25x² - 16 = (5x + 4)(5x - 4)</code></li>
-              <li><code>4a² - 25b² = (2a + 5b)(2a - 5b)</code></li>
-            </ul>
-            
-            <h5>Perfect Square Trinomial</h5>
-            <p><strong>Pattern:</strong> <code>a² ± 2ab + b² = (a ± b)²</code></p>
-            <p><strong>Test:</strong> Middle term = 2×√(first)×√(last)</p>
-            
-            <h6>Examples:</h6>
-            <ul>
-              <li><code>x² + 10x + 25 = (x + 5)²</code></li>
-              <li><code>4x² - 12x + 9 = (2x - 3)²</code></li>
-              <li><code>9y² + 30y + 25 = (3y + 5)²</code></li>
-            </ul>
-            
-            <h5>General Trinomial Factoring</h5>
-            <p><strong>For:</strong> <code>ax² + bx + c</code></p>
-            <p><strong>When a = 1:</strong> Find two numbers that multiply to c and add to b</p>
-            <p><strong>Example:</strong> <code>x² + 7x + 12 = (x + 3)(x + 4)</code></p>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h3>Algebraic Fractions</h3>
-            <h4>Simplifying by Factoring and Canceling:</h4>
-            <ul>
-              <li><code>6x²/9x = 2x/3</code> (cancel common factors)</li>
-              <li><code>(x² - 4)/(x + 2) = (x+2)(x-2)/(x+2) = x - 2</code></li>
-              <li><code>(x² - 9)/(x² + 6x + 9) = (x-3)(x+3)/(x+3)² = (x-3)/(x+3)</code></li>
-            </ul>
-
-            <h4>Key Rule:</h4>
-            <p>You can only cancel <strong>factors</strong> (things being multiplied), never <strong>terms</strong> (things being added/subtracted).</p>
-            <p><strong>Wrong:</strong> <code>(x+3)/(x+5) ≠ 3/5</code></p>
-          </div>
-          
-          <div>
-            <h4>Adding Algebraic Fractions:</h4>
-            <p><strong>Same denominator:</strong> <code>3/x + 5/x = 8/x</code></p>
-            
-            <p><strong>Different denominators:</strong></p>
-            <p><code>2/x + 3/(x+1) = ?</code></p>
-            
-            <h5>Step-by-Step:</h5>
-            <ol>
-              <li>Find LCD: <code>x(x+1)</code></li>
-              <li>Convert: <code>2/x = 2(x+1)/[x(x+1)]</code></li>
-              <li>Convert: <code>3/(x+1) = 3x/[x(x+1)]</code></li>
-              <li>Add: <code>[2(x+1) + 3x]/[x(x+1)] = (5x+2)/[x(x+1)]</code></li>
-            </ol>
-            
-            <h4>Multiplying/Dividing Algebraic Fractions:</h4>
-            <ul>
-              <li><strong>Multiply:</strong> <code>(a/b) × (c/d) = ac/bd</code></li>
-              <li><strong>Divide:</strong> <code>(a/b) ÷ (c/d) = (a/b) × (d/c)</code></li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="equations-inequalities" class="operations-block">
-        <h2>7. Equations and Inequalities</h2>
-
-        <div class="col-2">
-          <div>
-            <h3>Solving Linear Equations</h3>
-            <h4>General Strategy:</h4>
-            <ol>
-              <li>Clear fractions (multiply by LCD)</li>
-              <li>Use distributive property</li>
-              <li>Combine like terms on each side</li>
-              <li>Get variables on one side, constants on other</li>
-              <li>Divide by coefficient of variable</li>
-            </ol>
-            
-            <h4>Worked Example:</h4>
-            <p><code>3(x + 2) - 5 = 2x + 1</code></p>
-            <ol>
-              <li><code>3x + 6 - 5 = 2x + 1</code> (distribute)</li>
-              <li><code>3x + 1 = 2x + 1</code> (combine like terms)</li>
-              <li><code>3x - 2x = 1 - 1</code> (move terms)</li>
-              <li><code>x = 0</code> (solution)</li>
-            </ol>
-          </div>
-          
-          <div>
-            <h3>Inequalities</h3>
-            <p><strong>Key Rule:</strong> When multiplying or dividing by a negative number, flip the inequality sign!</p>
-            
-            <h4>Example:</h4>
-            <p><code>-2x + 3 > 7</code></p>
-            <ol>
-              <li><code>-2x > 4</code> (subtract 3)</li>
-              <li><code>x < -2</code> (divide by -2, flip sign)</li>
-            </ol>
-            
-            <h4>Common Inequality Types:</h4>
-            <ul>
-              <li><code>></code> greater than</li>
-              <li><code><</code> less than</li>
-              <li><code>≥</code> greater than or equal</li>
-              <li><code>≤</code> less than or equal</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h3>Quadratic Equations</h3>
-            <p><strong>Standard Form:</strong> <code>ax² + bx + c = 0</code></p>
-            
-            <h4>Method 1: Square Root Method</h4>
-            <p><strong>When:</strong> No middle term OR vertex form</p>
-            
-            <h5>Type A: <code>ax² = k</code></h5>
-            <p><strong>Example:</strong> <code>4x² = 36</code></p>
-            <ol>
-              <li>Divide: <code>x² = 9</code></li>
-              <li>Square root: <code>x = ±3</code></li>
-            </ol>
-            
-            <h5>Type B: <code>a(x - h)² = k</code></h5>
-            <p><strong>Example:</strong> <code>3(x - 2)² = 12</code></p>
-            <ol>
-              <li>Divide: <code>(x - 2)² = 4</code></li>
-              <li>Square root: <code>x - 2 = ±2</code></li>
-              <li>Solve: <code>x = 4</code> or <code>x = 0</code></li>
-            </ol>
-            
-            <h5>Type C: Perfect Square Trinomial</h5>
-            <p><strong>Example:</strong> <code>x² + 6x + 9 = 16</code></p>
-            <ol>
-              <li>Recognize: <code>(x + 3)² = 16</code></li>
-              <li>Square root: <code>x + 3 = ±4</code></li>
-              <li>Solve: <code>x = 1</code> or <code>x = -7</code></li>
-            </ol>
-          </div>
-          
-          <div>
-            <h4>Method 2: Factoring</h4>
-            <p><strong>When:</strong> Expression factors easily</p>
-            <p><strong>Example:</strong> <code>x² - 5x + 6 = 0</code></p>
-            <ol>
-              <li>Factor: <code>(x - 2)(x - 3) = 0</code></li>
-              <li>Set each factor = 0:</li>
-              <li><code>x = 2</code> or <code>x = 3</code></li>
-            </ol>
-            
-            <h4>Method 3: Quadratic Formula</h4>
-            <p><strong>When:</strong> Factoring is difficult</p>
-            <p><code>x = [-b ± √(b² - 4ac)] / (2a)</code></p>
-            
-            <h4>Decision Strategy:</h4>
-            <ol>
-              <li><strong>Square root:</strong> if no middle term</li>
-              <li><strong>Factoring:</strong> if small integer coefficients</li>
-              <li><strong>Formula:</strong> when others fail</li>
-            </ol>
-            
-            <h4>The Discriminant: <code>b² - 4ac</code></h4>
-            <ul>
-              <li><strong>Positive:</strong> Two real solutions</li>
-              <li><strong>Zero:</strong> One repeated solution</li>
-              <li><strong>Negative:</strong> Two complex solutions</li>
-            </ul>
-          </div>
-        </div>
-      </section>
-
-      <section id="complex-numbers" class="advanced-block">
-        <h2>8. Complex Numbers</h2>
-
-        <div class="col-2">
-          <div>
-            <h3>Foundation</h3>
-            <p><strong>Imaginary unit:</strong> <code>i = √(-1)</code></p>
-            <p><strong>Key property:</strong> <code>i² = -1</code></p>
-
-            <h3>Powers of i Pattern</h3>
-            <table border="1">
-              <thead>
-                <tr>
-                  <th>Power</th>
-                  <th>Value</th>
-                  <th>Pattern</th>
-                </tr>
-              </thead>
-              <tbody>
-                <tr>
-                  <td>i¹</td>
-                  <td>i</td>
-                  <td rowspan="4">Repeats every 4</td>
-                </tr>
-                <tr>
-                  <td>i²</td>
-                  <td>-1</td>
-                </tr>
-                <tr>
-                  <td>i³</td>
-                  <td>-i</td>
-                </tr>
-                <tr>
-                  <td>i⁴</td>
-                  <td>1</td>
-                </tr>
-                <tr>
-                  <td>i⁵</td>
-                  <td>i</td>
-                  <td>Same as i¹</td>
-                </tr>
-              </tbody>
-            </table>
-
-            <h3>Standard Form</h3>
-            <p><strong>Complex number:</strong> <code>a + bi</code></p>
-            <ul>
-              <li><strong>a</strong> = real part</li>
-              <li><strong>bi</strong> = imaginary part</li>
-              <li>
-                Examples: <code>3 + 2i</code>, <code>-1 + 4i</code>,
-                <code>5</code> (real), <code>3i</code> (pure imaginary)
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h3>Operations with Complex Numbers</h3>
-
-            <h4>Addition/Subtraction:</h4>
-            <p>Combine real parts and imaginary parts separately</p>
-            <ul>
-              <li>
-                <code>(3 + 2i) + (1 + 4i) = (3+1) + (2i+4i) = 4 + 6i</code>
-              </li>
-              <li><code>(5 + 3i) - (2 + i) = (5-2) + (3i-i) = 3 + 2i</code></li>
-            </ul>
-
-            <h4>Multiplication (FOIL):</h4>
-            <p>Use distributive property, remember <code>i² = -1</code></p>
-            <p><code>(2 + 3i)(1 + 4i)</code> step-by-step:</p>
-            <ul>
-              <li><strong>F</strong>irst: <code>2 × 1 = 2</code></li>
-              <li><strong>O</strong>uter: <code>2 × 4i = 8i</code></li>
-              <li><strong>I</strong>nner: <code>3i × 1 = 3i</code></li>
-              <li>
-                <strong>L</strong>ast:
-                <code>3i × 4i = 12i² = 12(-1) = -12</code>
-              </li>
-              <li>
-                <strong>Combine:</strong>
-                <code>2 + 8i + 3i - 12 = -10 + 11i</code>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-2">
-          <div>
-            <h4>Complex Conjugate:</h4>
-            <p>For <code>a + bi</code>, the conjugate is <code>a - bi</code></p>
-            <p>
-              <strong>Property:</strong>
-              <code>(a + bi)(a - bi) = a² + b²</code> (always real!)
-            </p>
-            <p>
-              <strong>Example:</strong>
-              <code
-                >(3 + 2i)(3 - 2i) = 9 - 6i + 6i - 4i² = 9 - 4(-1) = 9 + 4 = 13</code
-              >
-            </p>
-
-            <h3>When Do Complex Numbers Appear?</h3>
-            <ul>
-              <li>
-                <strong>Quadratic equations:</strong> When
-                <code>b² - 4ac < 0</code>
-              </li>
-              <li>Example: <code>x² + 1 = 0 → x = ±i</code></li>
-              <li><strong>Electrical engineering:</strong> AC circuits</li>
-              <li><strong>Physics:</strong> Wave functions, oscillations</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4>Division:</h4>
-            <p>
-              Multiply by conjugate of denominator to eliminate imaginary parts from
-              bottom
-            </p>
-            <p><code>(2 + i)/(1 + 2i)</code> step-by-step:</p>
-            <ol>
-              <li>
-                Multiply by conjugate:
-                <code>(2 + i)/(1 + 2i) × (1 - 2i)/(1 - 2i)</code>
-              </li>
-              <li>
-                Numerator:
-                <code
-                  >(2 + i)(1 - 2i) = 2 - 4i + i - 2i² = 2 - 3i + 2 = 4 - 3i</code
-                >
-              </li>
-              <li>
-                Denominator: <code>(1 + 2i)(1 - 2i) = 1 - 4i² = 1 + 4 = 5</code>
-              </li>
-              <li>Result: <code>(4 - 3i)/5 = 4/5 - 3i/5</code></li>
-            </ol>
-          </div>
-        </div>
-      </section>
-
-      <section id="pattern-recognition" class="parallel-concepts page-break-after">
-        <h2>9. Pattern Recognition Guide</h2>
-
-        <div class="col-2">
-          <div class="wide">
-            <h3>Equation Types and Solution Methods</h3>
-            <dl>
-              <dt><strong>Linear:</strong> <code>ax + b = c</code></dt>
-              <dd>Example: <code>3x + 5 = 14</code> → <strong>Method:</strong> Isolate variable</dd>
-              
-              <dt><strong>Simple Quadratic:</strong> <code>ax² = c</code></dt>
-              <dd>Example: <code>4x² = 36</code> → <strong>Method:</strong> Square root method</dd>
-              
-              <dt><strong>Vertex Form:</strong> <code>a(x + h)² = k</code></dt>
-              <dd>Example: <code>3(x - 2)² = 12</code> → <strong>Method:</strong> Square root method</dd>
-              
-              <dt><strong>Factorable Quadratic:</strong> <code>x² + bx + c = 0</code></dt>
-              <dd>Example: <code>x² + 5x + 6 = 0</code> → <strong>Method:</strong> Factor if possible</dd>
-              
-              <dt><strong>General Quadratic:</strong> <code>ax² + bx + c = 0</code></dt>
-              <dd>Example: <code>2x² + 3x - 1 = 0</code> → <strong>Method:</strong> Quadratic formula</dd>
-            </dl>
-          </div>
-
-          <div>
-            <h3>Factoring Pattern Recognition</h3>
-
-            <h4>The Factoring Decision Tree:</h4>
-            
-            <h5>Step 1: Count the Terms</h5>
-            <dl>
-              <dt><strong>1 Term:</strong> <code>12x³</code></dt>
-              <dd>Factor into pieces: <code>12x³ = 4x² · 3x</code></dd>
-
-              <dt><strong>2 Terms:</strong> <code>x² - 9</code></dt>
-              <dd>Check if both are perfect squares → Difference of squares</dd>
-              <dd>Check if both are perfect cubes → Sum/difference of cubes</dd>
-
-              <dt><strong>3 Terms:</strong> <code>x² + 5x + 6</code></dt>
-              <dd>First check: Is it a perfect square trinomial?</dd>
-              <dd>If not: Find two numbers that multiply to <code>c</code> and add to <code>b</code></dd>
-
-              <dt><strong>4+ Terms:</strong> <code>xy + 2y + 3x + 6</code></dt>
-              <dd>Group terms in pairs and factor each group</dd>
-            </dl>
-
-            <h4>Pattern Recognition Shortcuts:</h4>
-            
-            <h5>Visual Clues:</h5>
-            <ul>
-              <li><strong>Perfect squares:</strong> 1, 4, 9, 16, 25, 36, 49, 64, 81, 100...</li>
-              <li><strong>Perfect cubes:</strong> 1, 8, 27, 64, 125, 216...</li>
-              <li><strong>Same coefficients?</strong> <code>6x + 6y = 6(x + y)</code></li>
-              <li><strong>Opposite signs?</strong> <code>x² - 4 = (x+2)(x-2)</code></li>
-            </ul>
-
-            <h5>The "Factor-First" Rule:</h5>
-            <p><strong>Always check for GCF first!</strong></p>
-            <ul>
-              <li><code>2x² - 8 = 2(x² - 4) = 2(x+2)(x-2)</code></li>
-              <li><code>3x² + 12x + 12 = 3(x² + 4x + 4) = 3(x + 2)²</code></li>
-            </ul>
-
-            <h3>Problem-Solving Strategy</h3>
-            <ol>
-              <li><strong>GCF first:</strong> Factor out common factors</li>
-              <li><strong>Count terms:</strong> Use the decision tree above</li>
-              <li><strong>Apply pattern:</strong> Use the matching method</li>
-              <li><strong>Check by expanding:</strong> Multiply out to verify</li>
-              <li><strong>Look for more factoring:</strong> Can you factor further?</li>
-            </ol>
-
-            <h4>Three-Term Factoring Strategies:</h4>
-            
-            <h5>When a = 1: <code>x² + bx + c</code></h5>
-            <p><strong>Find two numbers that:</strong></p>
-            <ul>
-              <li>Multiply to give <code>c</code></li>
-              <li>Add to give <code>b</code></li>
-            </ul>
-            <p><strong>Example:</strong> <code>x² + 7x + 12</code></p>
-            <p>Need: multiply to 12, add to 7 → 3 and 4</p>
-            <p><strong>Result:</strong> <code>(x + 3)(x + 4)</code></p>
-
-            <h5>When a ≠ 1: <code>2x² + 7x + 3</code></h5>
-            <p><strong>Strategy:</strong> Trial and error with factor pairs</p>
-            <ul>
-              <li>Factors of 2: (2x, x)</li>
-              <li>Factors of 3: (3, 1) or (-3, -1)</li>
-              <li>Try: <code>(2x + 1)(x + 3)</code></li>
-              <li>Check: <code>2x² + 6x + x + 3 = 2x² + 7x + 3</code> ✓</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="col-1">
-          <h3>Common Mistakes to Avoid</h3>
-          <div class="col-2">
-            <div>
-              <ul>
                 <li>
-                  <strong>Sign errors:</strong> <code>-(x - 3) = -x + 3</code>,
-                  not <code>-x - 3</code>
+                    <strong>Quadratic Formula:</strong>
+                    <code>x = [-b ± √(b² - 4ac)] / (2a)</code>
                 </li>
                 <li>
-                  <strong>Exponent mistakes:</strong> <code>(xy)² = x²y²</code>,
-                  not <code>xy²</code>
+                    <strong>Distance Formula:</strong>
+                    <code>d = √[(x₂-x₁)² + (y₂-y₁)²]</code>
                 </li>
+                <li><strong>Slope:</strong> <code>m = (y₂-y₁)/(x₂-x₁)</code></li>
                 <li>
-                  <strong>Radical errors:</strong>
-                  <code>√(a + b) ≠ √a + √b</code>
+                    <strong>Complex Division:</strong> Multiply by conjugate of
+                    denominator
                 </li>
-              </ul>
-            </div>
-            <div>
-              <ul>
-                <li>
-                  <strong>Division by zero:</strong> Always check that
-                  denominators ≠ 0
-                </li>
-                <li>
-                  <strong>Inequality flipping:</strong> Remember to flip when
-                  multiplying/dividing by negatives
-                </li>
-              </ul>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+            </ul>
 
-    <footer class="page-break-before">
-      <h2>Quick Reference Summary</h2>
-      <h3>Key Formulas:</h3>
-      <ul>
-        <li>
-          <strong>Quadratic Formula:</strong>
-          <code>x = [-b ± √(b² - 4ac)] / (2a)</code>
-        </li>
-        <li>
-          <strong>Distance Formula:</strong>
-          <code>d = √[(x₂-x₁)² + (y₂-y₁)²]</code>
-        </li>
-        <li><strong>Slope:</strong> <code>m = (y₂-y₁)/(x₂-x₁)</code></li>
-        <li>
-          <strong>Complex Division:</strong> Multiply by conjugate of
-          denominator
-        </li>
-      </ul>
-
-      <h3>Remember:</h3>
-      <ul>
-        <li>Practice pattern recognition daily</li>
-        <li>Master the basics before moving to advanced topics</li>
-        <li>
-          Complex numbers follow the same algebraic rules, just remember
-          <code>i² = -1</code>
-        </li>
-        <li>Always check your work by substituting answers back</li>
-      </ul>
-    </footer>
-  </body>
+            <h3>Remember:</h3>
+            <ul>
+                <li>Practice pattern recognition daily</li>
+                <li>Master the basics before moving to advanced topics</li>
+                <li>
+                    Complex numbers follow the same algebraic rules, just remember
+                    <code>i² = -1</code>
+                </li>
+                <li>Always check your work by substituting answers back</li>
+            </ul>
+        </footer>
+    </body>
 </html>

@@ -1,10 +1,10 @@
 .workedExample {
-  padding: var(--spacing-base);
-  margin-bottom: var(--spacing-md);
-  background-color: var(--module-bg-medium);
-  border-left: var(--border-standard) dashed var(--module-color);
+    padding: var(--spacing-base);
+    margin-bottom: var(--spacing-md);
+    background-color: var(--module-bg-medium);
+    border-left: var(--border-standard) dashed var(--module-color);
 }
 
 .solutionSteps {
-  margin-top: var(--spacing-sm);
+    margin-top: var(--spacing-sm);
 }

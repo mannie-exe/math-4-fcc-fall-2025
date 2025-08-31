@@ -2,33 +2,34 @@
 @import "normalize.css";
 
 /* 2. Foundation Layer - Design Tokens */
-@import './styles/variables.css';
+@import "./styles/variables.css";
 
 /* 3. Global Styles - Page-level defaults and typography */
-@import './styles/global.css';
-@import './styles/typography.css';
+@import "./styles/global.css";
+@import "./styles/typography.css";
 
 /* 4. Layout Systems - Grid, Flexbox, and structural components */
-@import './styles/layout-components.css';
+@import "./styles/layout-components.css";
+@import "./styles/components.css";
 
 /* 5. Atomic Utilities - Reusable classes */
-@import './styles/borders.css';
+@import "./styles/borders.css";
 
 /* 6. Execution Context Overrides - Must be last */
-@import './styles/responsive.css';
-@import './styles/print.css';
+@import "./styles/responsive.css";
+@import "./styles/print.css";
 
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
+    font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
 
-  color-scheme: light dark;
-  color: rgba(255, 255, 255, 0.87);
-  background-color: #242424;
+    color-scheme: light dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #242424;
 
-  font-synthesis: none;
-  text-rendering: optimizeLegibility;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
 }
