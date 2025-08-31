@@ -24,7 +24,7 @@ export const mathematicalLearning = {
           <h4>Your Brain on Mathematics</h4>
           <p>Mathematical understanding is built through creating and strengthening neural pathways. Every time you struggle with a concept and push through, you're literally building brain connections. <strong>Difficulty is not a sign you can't do math—it's a sign your brain is growing.</strong></p>
 
-          <InteractiveMathCell />
+          <InteractiveMathCell initialLatex={'\int (x^2 + x + 1) dx'} />
 
           <h4>The Learning Process</h4>
           <ol>

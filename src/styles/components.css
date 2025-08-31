@@ -48,10 +48,14 @@
   color: var(--color-text);
 }
 
-.output-area .katex-container {
+.output-area .katex-container-block {
   background-color: var(--color-bg);
   border-radius: 4px;
   overflow-x: auto;
+}
+
+.output-area .katex-container-inline {
+  background-color: transparent;
 }
 
 .output-area .code-output,
@@ -77,4 +81,26 @@
 
 .status-error {
   color: var(--color-status-error);
+}
+
+/* MathQuill Input Field */
+.mathquill-input-field {
+  width: 100%;
+  border: 1px solid var(--color-border);
+  padding: var(--spacing-sm);
+  border-radius: 4px;
+}
+
+/* Result Pod Styling */
+.result-pod {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-bg);
+}
+
+.pod-title {
+  background-color: var(--color-table-header-bg);
+  color: var(--color-text);
+  font-weight: bold;
+  border-bottom: 1px solid var(--color-border);
 }

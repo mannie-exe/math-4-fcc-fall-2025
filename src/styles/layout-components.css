@@ -103,12 +103,31 @@
   padding-top: var(--spacing-md);
 }
 
-.output-area .katex-container {
+.output-area .katex-container-block {
   padding: var(--spacing-md);
   margin-top: var(--spacing-sm);
+}
+
+.output-area .katex-container-inline {
+  padding: 0;
+  margin: 0;
 }
 
 .output-area .code-output,
 .output-area .code-error {
   padding: var(--spacing-sm);
+}
+
+/* Result Pod Layout */
+.result-pod {
+  margin-top: var(--spacing-md);
+}
+
+.pod-title {
+  padding: var(--spacing-sm) var(--spacing-md);
+  margin: 0;
+}
+
+.pod-content {
+  padding: var(--spacing-md);
 }

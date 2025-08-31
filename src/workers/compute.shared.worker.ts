@@ -34,23 +34,30 @@ const pyodidePromise = (async () => {
     await pyodide.loadPackage('micropip');
     const micropip = pyodide.pyimport('micropip');
 
-    initializationStatus = { state: 'DOWNLOADING', message: 'Installing SymPy...' };
+    initializationStatus = { state: 'DOWNLOADING', message: 'Installing dependencies...' };
     broadcast({ type: 'STATUS', status: initializationStatus });
-    logger.info('Installing SymPy via micropip...');
-    await micropip.install('sympy');
-    micropip.destroy();
-
+    logger.info('Installing SymPy and ANTLR v4.11 via micropip...');
+    await micropip.install(['sympy', 'antlr4-python3-runtime==4.11']);
+    
     logger.info('Initializing Python environment...');
     pyodide.runPython(`
-        import io
         import sys
+        import os
+        import io
         from sympy import init_printing, latex, sympify
+        from sympy.parsing.latex import parse_latex
         
+        # Ensure the site-packages directory is in the Python path
+        site_packages = os.path.join(sys.prefix, "lib", "python" + ".".join(map(str, sys.version_info[:2])), "site-packages")
+        if site_packages not in sys.path:
+            sys.path.append(site_packages)
+
         sys.stdout = io.StringIO()
         sys.stderr = io.StringIO()
         
         init_printing(use_latex='mathjax')
     `);
+    micropip.destroy();
 
     initializationStatus = { state: 'READY', message: 'Compute engine is ready.' };
     broadcast({ type: 'STATUS', status: initializationStatus });
@@ -64,6 +71,7 @@ swScope.onconnect = (event: MessageEvent) => {
     ports.add(port);
     logger.info({ portCount: ports.size }, 'New port connected to compute worker.');
 
+    // Immediately send the current status to the new port
     port.postMessage({ type: 'STATUS', status: initializationStatus });
 
     port.onmessage = async (e: MessageEvent<ComputeRequest>) => {
@@ -117,13 +125,15 @@ swScope.onconnect = (event: MessageEvent) => {
             }
 
             // --- Store in Cache on Success ---
-            if (cache.size >= MAX_CACHE_SIZE) {
-                const oldestKey = cache.keys().next().value;
-                cache.delete(oldestKey);
-                logger.trace({ evictedKey: oldestKey }, 'Cache full. Evicted least recently used entry.');
+            if (results.length > 0 && !results.some(r => r.type === 'error/traceback')) {
+                if (cache.size >= MAX_CACHE_SIZE) {
+                    const oldestKey = cache.keys().next().value;
+                    cache.delete(oldestKey);
+                    logger.trace({ evictedKey: oldestKey }, 'Cache full. Evicted least recently used entry.');
+                }
+                cache.set(code, results);
+                logger.trace({ requestId: request.id }, 'Stored new result in cache.');
             }
-            cache.set(code, results);
-            logger.trace({ requestId: request.id }, 'Stored new result in cache.');
 
             logger.trace({ requestId: request.id, results }, 'Execution successful. Sending response.');
             port.postMessage({ id: request.id, status: 'SUCCESS', results });
