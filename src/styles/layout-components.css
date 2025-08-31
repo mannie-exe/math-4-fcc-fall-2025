@@ -81,3 +81,34 @@
   padding: var(--spacing-base);
   border-left: var(--border-standard) solid var(--color-border-module);
 }
+
+/* Interactive Math Cell Layout */
+.interactive-cell {
+  margin: var(--spacing-xl) 0;
+  padding: var(--spacing-md);
+}
+
+.interactive-cell .code-input {
+  width: 100%;
+  padding: var(--spacing-sm);
+  margin-bottom: var(--spacing-sm);
+}
+
+.interactive-cell button {
+  padding: var(--spacing-sm) var(--spacing-md);
+}
+
+.output-area {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+}
+
+.output-area .katex-container {
+  padding: var(--spacing-md);
+  margin-top: var(--spacing-sm);
+}
+
+.output-area .code-output,
+.output-area .code-error {
+  padding: var(--spacing-sm);
+}

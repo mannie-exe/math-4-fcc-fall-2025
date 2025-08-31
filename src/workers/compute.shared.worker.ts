@@ -1,20 +1,46 @@
 /// <reference lib="webworker" />
 
 import { loadPyodide, type PyodideInterface } from 'pyodide';
-import type { ComputeRequest, ResultAtom } from '../types/compute';
+import type { ComputeRequest, ResultAtom, WorkerStatus } from '../types/compute';
+import pino from 'pino';
 
-// --- Pyodide Initialization ---
+const logger = pino({ level: 'trace' });
+
+// --- Caching ---
+const MAX_CACHE_SIZE = 50;
+const cache = new Map<string, ResultAtom[]>();
+
 let pyodide: PyodideInterface | null = null;
+const ports = new Set<MessagePort>();
+let initializationStatus: WorkerStatus = { state: 'INITIALIZING', message: 'Compute service starting...' };
+
+function broadcast(message: any) {
+    logger.trace({ status: message.status?.state }, 'Broadcasting status update to all ports.');
+    for (const port of ports) {
+        port.postMessage(message);
+    }
+}
 
 const pyodidePromise = (async () => {
-    self.postMessage({ type: 'STATUS', status: { state: 'INITIALIZING', message: 'Loading Pyodide runtime...' } });
-    pyodide = await loadPyodide({
-        indexURL: '/pyodide/',
-    });
+    initializationStatus = { state: 'INITIALIZING', message: 'Loading Pyodide runtime...' };
+    broadcast({ type: 'STATUS', status: initializationStatus });
+    logger.info('Pyodide runtime loading...');
 
-    self.postMessage({ type: 'STATUS', status: { state: 'DOWNLOADING', message: 'Loading SymPy from local packages...' } });
-    await pyodide.loadPackage('sympy');
+    pyodide = await loadPyodide({ indexURL: 'https://cdn.jsdelivr.net/pyodide/v0.28.2/full/' });
 
+    initializationStatus = { state: 'DOWNLOADING', message: 'Loading micropip...' };
+    broadcast({ type: 'STATUS', status: initializationStatus });
+    logger.info('Loading micropip...');
+    await pyodide.loadPackage('micropip');
+    const micropip = pyodide.pyimport('micropip');
+
+    initializationStatus = { state: 'DOWNLOADING', message: 'Installing SymPy...' };
+    broadcast({ type: 'STATUS', status: initializationStatus });
+    logger.info('Installing SymPy via micropip...');
+    await micropip.install('sympy');
+    micropip.destroy();
+
+    logger.info('Initializing Python environment...');
     pyodide.runPython(`
         import io
         import sys
@@ -26,68 +52,91 @@ const pyodidePromise = (async () => {
         init_printing(use_latex='mathjax')
     `);
 
-    self.postMessage({ type: 'STATUS', status: { state: 'READY', message: 'Compute engine is ready.' } });
+    initializationStatus = { state: 'READY', message: 'Compute engine is ready.' };
+    broadcast({ type: 'STATUS', status: initializationStatus });
+    logger.info('Compute engine is ready.');
 })();
-
-
-// --- Communication and Execution Logic ---
-const ports = new Set<MessagePort>();
 
 const swScope = self as unknown as SharedWorkerGlobalScope;
 
 swScope.onconnect = (event: MessageEvent) => {
-    const port = (event as any).ports[0] as MessagePort;
+    const port = event.ports[0];
     ports.add(port);
+    logger.info({ portCount: ports.size }, 'New port connected to compute worker.');
+
+    port.postMessage({ type: 'STATUS', status: initializationStatus });
 
     port.onmessage = async (e: MessageEvent<ComputeRequest>) => {
         const request = e.data;
+        const code = request.payload.code || '';
+        logger.trace({ requestId: request.id, action: 'HOOK_TO_COMPUTER' }, 'Compute worker received request.');
 
-        await pyodidePromise;
-        if (!pyodide) {
-            port.postMessage({
-                id: request.id,
-                status: 'ERROR',
-                results: [{ type: 'error/traceback', data: 'Pyodide failed to initialize.' }]
-            });
+        // --- Check Cache ---
+        if (cache.has(code)) {
+            logger.info({ requestId: request.id }, 'Cache hit. Returning memoized result.');
+            const cachedResults = cache.get(code)!;
+            cache.delete(code); // Move to end to mark as recently used
+            cache.set(code, cachedResults);
+            port.postMessage({ id: request.id, status: 'SUCCESS', results: cachedResults });
             return;
         }
 
-        self.postMessage({ type: 'STATUS', status: { state: 'BUSY', message: 'Executing code...' } });
+        logger.info({ requestId: request.id }, 'Cache miss. Executing Python code.');
+        await pyodidePromise;
+        if (!pyodide) {
+            const errorMsg = 'Pyodide failed to initialize.';
+            logger.error({ requestId: request.id }, errorMsg);
+            port.postMessage({ id: request.id, status: 'ERROR', results: [{ type: 'error/traceback', data: errorMsg }] });
+            return;
+        }
 
+        broadcast({ type: 'STATUS', status: { state: 'BUSY', message: 'Executing code...' } });
+        
         const results: ResultAtom[] = [];
         try {
             pyodide.runPython("sys.stdout.truncate(0); sys.stdout.seek(0); sys.stderr.truncate(0); sys.stderr.seek(0)");
 
-            const lastExpression = await pyodide.runPythonAsync(request.payload.code || '');
-
+            const lastExpression = await pyodide.runPythonAsync(code);
             const stdout = pyodide.runPython("sys.stdout.getvalue()") as string;
-            if (stdout) {
-                results.push({ type: 'text/plain', data: stdout });
+            const stderr = pyodide.runPython("sys.stderr.getvalue()") as string;
+
+            logger.trace({ requestId: request.id, stdout, stderr, lastExpression }, 'Raw execution results');
+
+            if (stderr) {
+                results.push({ type: 'text/plain', data: `[STDERR]\n${stderr}` });
             }
             
-            const stderr = pyodide.runPython("sys.stderr.getvalue()") as string;
-            if (stderr) {
-                results.push({ type: 'error/traceback', data: stderr });
-            }
-
             if (lastExpression !== undefined && lastExpression !== null) {
-                try {
-                    const latexResult = pyodide.runPython(`latex(sympify('${String(lastExpression).replace(/'/g, "'\''")}'))`);
-                    results.push({ type: 'text/latex', data: latexResult });
-                } catch (e) {
-                    results.push({ type: 'text/plain', data: String(lastExpression) });
-                }
+                logger.debug({ requestId: request.id }, 'Processing last expression as text/latex.');
+                results.push({ type: 'text/latex', data: String(lastExpression) });
+            }
+            
+            if (stdout) {
+                logger.debug({ requestId: request.id }, 'Detected content in stdout. Treating as text/plain.');
+                results.push({ type: 'text/plain', data: stdout.trim() });
             }
 
+            // --- Store in Cache on Success ---
+            if (cache.size >= MAX_CACHE_SIZE) {
+                const oldestKey = cache.keys().next().value;
+                cache.delete(oldestKey);
+                logger.trace({ evictedKey: oldestKey }, 'Cache full. Evicted least recently used entry.');
+            }
+            cache.set(code, results);
+            logger.trace({ requestId: request.id }, 'Stored new result in cache.');
+
+            logger.trace({ requestId: request.id, results }, 'Execution successful. Sending response.');
             port.postMessage({ id: request.id, status: 'SUCCESS', results });
 
         } catch (error: any) {
             const stderr = pyodide.runPython("sys.stderr.getvalue()") as string;
             const errorMessage = stderr || error.message || 'An unknown error occurred.';
+            logger.error({ requestId: request.id, error: errorMessage }, 'Execution failed with exception.');
             results.push({ type: 'error/traceback', data: errorMessage });
             port.postMessage({ id: request.id, status: 'ERROR', results });
         } finally {
-            self.postMessage({ type: 'STATUS', status: { state: 'READY', message: 'Compute engine is ready.' } });
+            initializationStatus = { state: 'READY', message: 'Compute engine is ready.' };
+            broadcast({ type: 'STATUS', status: initializationStatus });
         }
     };
 

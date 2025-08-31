@@ -1,41 +1,83 @@
 // src/components/InteractiveMathCell.tsx
 import 'katex/dist/katex.min.css';
-import './InteractiveMathCell.css';
-import { useState } from 'react';
-import { BlockMath } from 'react-katex';
+import { useState, useEffect, useRef } from 'react';
+import katex from 'katex';
 import { useComputeBroker } from '../hooks/useComputeBroker';
 import type { ResultAtom } from '../types/compute';
+import logger from '../utils/logger';
 
 const InteractiveMathCell = () => {
-    const [code, setCode] = useState('from sympy import symbols, integrate, latex\nx = symbols(\'x\')\nexpr = integrate(x**2 + x + 1, x)\nlatex(expr)');
+    const [code, setCode] = useState(`from sympy import symbols, integrate, latex
+x = symbols('x')
+expr = integrate(x**2 + x + 1, x)
+latex(expr)`);
     const [results, setResults] = useState<ResultAtom[]>([]);
-    const [error, setError] = useState<ResultAtom[] | null>(null);
+    const [error, setError] = useState<string | null>(null);
     const { status, execute } = useComputeBroker();
+    const outputRef = useRef<HTMLDivElement>(null);
 
     const handleRun = async () => {
+        logger.info('InteractiveMathCell: Run button clicked.');
         setError(null);
         setResults([]);
         try {
             const responseResults = await execute(code);
+            logger.trace({ responseResults }, 'InteractiveMathCell: Received results from broker.');
             setResults(responseResults);
         } catch (err: any) {
-            setError(err);
+            const errorMessage = err[0]?.data || 'An unknown error occurred.';
+            logger.error({ error: err }, 'InteractiveMathCell: Received error from broker.');
+            setError(errorMessage);
         }
     };
 
-    const renderAtom = (atom: ResultAtom, index: number) => {
-        switch (atom.type) {
-            case 'text/latex':
-                // KaTeX expects the raw LaTeX string without the surrounding '$' or '$$'
-                return <BlockMath key={index} math={atom.data.replace(/^$$|$$/g, '')} />;
-            case 'text/plain':
-                return <pre key={index} className="code-output">{atom.data}</pre>;
-            case 'error/traceback':
-                return <pre key={index} className="code-error">{atom.data}</pre>;
-            default:
-                return <pre key={index}>Unsupported output type</pre>;
+    // Effect to imperatively render content
+    useEffect(() => {
+        const container = outputRef.current;
+        if (!container) return;
+
+        logger.trace({ results, error }, 'InteractiveMathCell: useEffect triggered for rendering.');
+
+        // Clear previous output
+        container.innerHTML = '';
+
+        if (error) {
+            logger.debug('InteractiveMathCell: Rendering error state.');
+            const pre = document.createElement('pre');
+            pre.className = 'code-error';
+            pre.textContent = error;
+            container.appendChild(pre);
+            return;
         }
-    };
+
+        results.forEach(atom => {
+            logger.debug({ atomType: atom.type }, 'InteractiveMathCell: Rendering result atom.');
+            if (atom.type === 'text/latex') {
+                const katexContainer = document.createElement('div');
+                katexContainer.className = 'katex-container';
+                container.appendChild(katexContainer);
+                try {
+                    katex.render(atom.data, katexContainer, {
+                        throwOnError: false,
+                        displayMode: true
+                    });
+                    logger.info('InteractiveMathCell: Successfully rendered KaTeX.');
+                } catch (e: any) {
+                    logger.error({ error: e }, 'InteractiveMathCell: KaTeX rendering failed.');
+                    const errorPre = document.createElement('pre');
+                    errorPre.className = 'code-error';
+                    errorPre.textContent = e.message;
+                    container.appendChild(errorPre);
+                }
+            } else if (atom.type === 'text/plain') {
+                const pre = document.createElement('pre');
+                pre.className = 'code-output';
+                pre.textContent = atom.data;
+                container.appendChild(pre);
+            }
+        });
+
+    }, [results, error]);
 
     return (
         <div className="interactive-cell">
@@ -53,8 +95,8 @@ const InteractiveMathCell = () => {
             </button>
             <div className="output-area">
                 <h5>Output:</h5>
-                {results.length > 0 && results.map(renderAtom)}
-                {error && error.map(renderAtom)}
+                {/* This single div is now the target for all rendering */}
+                <div ref={outputRef}></div>
             </div>
         </div>
     );

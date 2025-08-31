@@ -1,9 +1,80 @@
+/* src/styles/components.css */
+
 /* =============================================================================
-   LEGACY UI COMPONENTS - Non-Pedagogical Components
+   COMPONENT STYLES - Theming and skinning for specific components
    ============================================================================= */
 
-/* NOTE: Pedagogical components moved to pedagogical-components.css */
-/* This file contains non-pedagogical component styles */
+.interactive-cell {
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  background-color: var(--color-interactive-bg);
+}
 
-/* Future: Module-specific component styles will be added here as needed */
-/* Placeholder for additional component-specific styling */
+.interactive-cell h4 {
+  color: var(--color-link);
+}
+
+.interactive-cell .code-input {
+  background-color: var(--color-interactive-input-bg);
+  color: var(--color-interactive-input-text);
+  border: 1px solid var(--color-border);
+  border-radius: 4px;
+  font-family: var(--font-family-mono);
+  font-size: var(--font-size-code);
+  resize: vertical;
+}
+
+.interactive-cell button {
+  background-color: var(--color-link);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: background-color 0.2s;
+}
+
+.interactive-cell button:disabled {
+  background-color: #555;
+  cursor: not-allowed;
+}
+
+.interactive-cell button:hover:not(:disabled) {
+  background-color: var(--color-link-hover);
+}
+
+.output-area {
+  border-top: 1px solid var(--color-border);
+  color: var(--color-text);
+}
+
+.output-area .katex-container {
+  background-color: var(--color-bg);
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+.output-area .code-output,
+.output-area .code-error {
+  background-color: var(--color-interactive-input-bg);
+  border-radius: 4px;
+  white-space: pre-wrap;
+  word-break: break-all;
+  color: var(--color-interactive-input-text);
+}
+
+.output-area .code-error {
+  color: var(--color-error-text);
+}
+
+.status-initializing, .status-downloading, .status-loading, .status-busy {
+  color: var(--color-status-busy);
+}
+
+.status-ready {
+  color: var(--color-status-ready);
+}
+
+.status-error {
+  color: var(--color-status-error);
+}

@@ -48,6 +48,13 @@ html {
   --color-border: #ddd;
   --color-code-bg: #f0f0f0;
   --color-table-header-bg: #f5f5f5;
+  --color-interactive-bg: #2a2a2a;
+  --color-interactive-input-bg: #1e1e1e;
+  --color-interactive-input-text: #d4d4d4;
+  --color-status-ready: #5cb85c;
+  --color-status-busy: #f0ad4e;
+  --color-status-error: #d9534f;
+  --color-error-text: #ff8a8a;
 
   /* Border Color Palette */
   --color-border-primary: #2196f3; /* Primary blue - unified from #4285f4 and #2196F3 */
