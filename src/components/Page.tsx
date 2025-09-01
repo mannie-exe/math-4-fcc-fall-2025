@@ -115,18 +115,8 @@ const Page = () => {
     return (
         <div>
             <header>
-                <h1>Systematic Pre-Calculus Study Guide</h1>
-                <h2>
-                    Evidence-Based Learning Architecture: From Learning Foundation to
-                    Applications
-                </h2>
-                <p>
-                    <em>
-                        Pedagogically optimized for both active learning and reference
-                        use, integrating systems thinking with mathematical
-                        understanding
-                    </em>
-                </p>
+                <h1>Pre-Calc. Study Guide</h1>
+                <h2>MATH-4 | Fresno City College | Fall 2025</h2>
 
                 <nav>
                     <h3>Curriculum Architecture</h3>
